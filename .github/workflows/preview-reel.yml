@@ -1,0 +1,51 @@
+name: Preview Il Torontino Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      pilot:
+        description: Pilot to render privately
+        required: true
+        type: choice
+        options:
+          - ttc
+          - express-entry
+          - cittadinanza
+
+permissions:
+  contents: read
+
+concurrency:
+  group: torontino-preview-${{ inputs.pilot }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Ensure video tools
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            brew install ffmpeg
+          fi
+      - name: Build private preview
+        run: python -m tools.make_reel '${{ inputs.pilot }}'
+      - name: Upload preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: torontino-${{ inputs.pilot }}-preview
+          path: |
+            output/${{ inputs.pilot }}/preview/reel.mp4
+            output/${{ inputs.pilot }}/preview/cover.jpg
+            output/${{ inputs.pilot }}/preview/caption.txt
+            output/${{ inputs.pilot }}/preview/manifest.json
+          retention-days: 7
+          if-no-files-found: error

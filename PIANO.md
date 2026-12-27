@@ -15,7 +15,7 @@ Toronto raccontata con occhi italiani: informazioni che cambiano la giornata o a
 | `ideas/esempi/Il-Torontino-Foto-03-Cittadinanza.png` | Ponte Italia | Bozza, verificare procedura e destinatari con fonte consolare |
 | `ideas/music_posts/` | Possibile rubrica musicale | Audio di estratti e mappa dei brani; da definire formato e diritti prima di pubblicare |
 
-Le tre bozze sono immagini quadrate bilingui. La costituzione dice invece «sempre reel»: decidere un formato principale. Proposta: reel brevi per le notizie, con le card esistenti come storyboard/copertina; caroselli solo quando una procedura richiede più passaggi.
+Le tre bozze sono immagini quadrate bilingui. Il formato scelto è **reel**: le card sono riferimenti grafici e storyboard, non file pronti da pubblicare.
 
 ## Rubriche per il lancio
 
@@ -38,7 +38,7 @@ Voce: italiano naturale con termini inglesi usati davvero a Toronto; sottotitoli
 
 ## Flusso con Instinct
 
-Assumendo che **Instinct** prepari i post: brief con fonti e angolo locale → script e grafica/video → verifica dei fatti, della lingua e dei crediti → approvazione editoriale → pubblicazione. Chi pubblica deve avere istruzioni esplicite su accesso, orari, correzioni e gestione commenti. Non condividere credenziali nel repository.
+**Codex** e **Instinct** collaborano sullo stesso repository: Instinct aiuta quando Codex non è disponibile. Brief con fonti e angolo locale → script e grafica/video → verifica dei fatti, della lingua e dei crediti → anteprima privata → revisione → pubblicazione. Il profilo Instagram de Il Torontino è ancora in costruzione con Instinct; la pipeline attuale prepara file e anteprime private. Non condividere credenziali nel repository.
 
 ## Instagram e riservatezza
 
@@ -48,8 +48,7 @@ Riferimenti Meta: [sincronizzazione contatti](https://srt.facebook.com/help/inst
 
 ## Prossimi passi
 
-1. Chiarire il riferimento a **cronispherenews** con un link o screenshot, così da isolare le caratteristiche utili senza copiarne l'identità.
-2. Scegliere il formato principale e definire il ruolo esatto di Instinct.
-3. Preparare 3 pilot da bozze esistenti, con verifica aggiornata da fonti primarie; non pubblicare le card attuali come notizie già confermate.
-4. Definire bio, foto profilo, template reel e un semplice calendario di prova di due settimane.
-5. Rivedere i pilot, poi aprire il flusso di pubblicazione.
+1. Rivedere le tre anteprime reel e i dossier in `pilots/`.
+2. Sostituire gli sfondi provvisori con filmati reali pertinenti e verificare i crediti.
+3. Decidere voce definitiva, ritmo e sottotitoli dopo l'ascolto delle anteprime.
+4. Quando il profilo sarà pronto, collegare il canale di pubblicazione e aggiungere un controllo di invio separato.

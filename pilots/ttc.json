@@ -1,0 +1,16 @@
+{
+  "id": "ttc",
+  "lane": "PRIMA PAGINA",
+  "title": "TTC: corse gratis dopo 47 viaggi pagati",
+  "cover": "ideas/esempi/Il-Torontino-Foto-01-TTC.png",
+  "as_of": "2026-12-27",
+  "source_name": "TTC",
+  "source_url": "https://www.ttc.ca/riding-the-ttc/Updates/TTC-monthly-fare-capping",
+  "caption": "TTC: dal 1° settembre 2026, dopo 47 viaggi pagati nello stesso mese le corse successive sono gratuite per chi usa un metodo di pagamento idoneo. Usa sempre la stessa carta o lo stesso dispositivo: i conteggi separati non si sommano. I trasferimenti entro due ore contano come un solo viaggio pagato. Fonte: TTC (link sotto). Informazioni verificate il 27 dicembre 2026.",
+  "segments": [
+    "Se usi spesso la TTC, dopo 47 viaggi pagati nel mese i successivi sono gratis.",
+    "Il limite vale per i pagamenti idonei con PRESTO, carta di debito o credito, anche sul telefono.",
+    "Usa sempre la stessa carta o lo stesso dispositivo: i conteggi non si sommano tra loro.",
+    "I trasferimenti entro due ore contano come un solo viaggio. Il conteggio riparte ogni mese."
+  ]
+}
