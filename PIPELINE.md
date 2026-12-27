@@ -16,6 +16,8 @@ Questa modalità serve a rivedere struttura, ritmo, titoli, sottotitoli e voce. 
 
 Da GitHub, Instinct può avviare manualmente **Preview Il Torontino Reel**, scegliere uno dei tre pilot e scaricare l'artifact privato. Il workflow usa la voce italiana locale del runner macOS, esegue gli stessi controlli e non ha permessi di pubblicazione.
 
+Il primo test del workflow, sul pilot TTC, è [riuscito](https://github.com/moscardino1/il-torontino/actions/runs/52126715739): l'artifact scaricato contiene video verticale 1080×1920, audio, copertina, caption e manifest.
+
 ## Export con filmati
 
 Mettere un video pertinente per ogni frase parlata in una cartella privata, nominato `01.mp4`, `02.mp4`, ecc. Aggiungere `footage.json` con un record per scena, nello stesso ordine:
