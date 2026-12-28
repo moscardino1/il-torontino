@@ -1,47 +1,29 @@
 # Pipeline reel de Il Torontino
 
-Il flusso segue la struttura operativa già usata in Cronisphere: dossier con fonte → script parlato → voce → video verticale e copertina → controlli su durata, audio e dimensioni → anteprima privata → revisione. Il Torontino usa un'identità visiva e una voce editoriale proprie. Il collegamento Instagram verrà aggiunto dopo la creazione del profilo.
+I video forniti da Instinct, in `references/`, sono il riferimento visivo. Il nuovo renderer usa il logo vero, i colori campionati dal suo PNG, il carattere condensato, riprese nitide, titoli italiani brevi con parole verdi, sottotitoli inglesi e la voce femminile italiana `it-IT-IsabellaNeural` di Edge TTS.
 
-## Tre pilot
+## Produrre il pilot TTC
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 -m tools.make_reel ttc
-python3 -m tools.make_reel express-entry
-python3 -m tools.make_reel cittadinanza
 ```
 
-Serve Python 3.10+, Pillow, ffmpeg e ffprobe. Su macOS la modalità predefinita usa la voce italiana Alice installata sul computer. Le uscite sono in `output/<pilot>/preview/`: `reel.mp4`, `cover.jpg`, `caption.txt` e `manifest.json`. `output/` è escluso da Git.
+Servono Python 3.10+, ffmpeg e ffprobe. L'input editoriale è `pilots/ttc-reel.json`. Le clip e le attribuzioni sono in `assets/footage/`. L'output privato è `output/ttc/v3/`: `reel.mp4`, `cover.jpg`, `caption.txt`, `manifest.json`. Il render misura durata, tracce e dimensioni; il manifest registra gli hash dei media sorgente. Edge TTS riceve solo il testo parlato delle scene per sintetizzare Isabella. L'audio viene riutilizzato nei render successivi se voce e testo non cambiano.
 
-Questa modalità serve a rivedere struttura, ritmo, titoli, sottotitoli e voce. Lo sfondo è temporaneo.
-
-Da GitHub, Instinct può avviare manualmente **Preview Il Torontino Reel**, scegliere uno dei tre pilot e scaricare l'artifact privato. Il workflow usa la voce italiana locale del runner macOS, esegue gli stessi controlli e non ha permessi di pubblicazione.
-
-Il primo test del workflow, sul pilot TTC, è [riuscito](https://github.com/moscardino1/il-torontino/actions/runs/52126715739): l'artifact scaricato contiene video verticale 1080×1920, audio, copertina, caption e manifest.
-
-## Export con filmati
-
-Mettere un video pertinente per ogni frase parlata in una cartella privata, nominato `01.mp4`, `02.mp4`, ecc. Aggiungere `footage.json` con un record per scena, nello stesso ordine:
-
-```json
-[
-  {"source_url": "https://esempio.it/clip-1", "license": "licenza d'uso verificata", "reviewed": true},
-  {"source_url": "https://esempio.it/clip-2", "license": "licenza d'uso verificata", "reviewed": true}
-]
-```
-
-I file devono essere utilizzabili per il progetto e corrispondere davvero al soggetto della scena. Il numero di record deve corrispondere al numero di segmenti nel dossier. Poi eseguire:
+## Riferimenti Instinct
 
 ```bash
-python3 -m tools.make_reel ttc --mode production --video-dir /percorso/ai/filmati/ttc
+python3 -m tools.make_reel cittadinanza
+python3 -m tools.make_reel express-entry
 ```
 
-Il programma rifiuta filmati mancanti. Su un sistema senza la voce macOS, si possono fornire registrazioni già pronte con `--audio-dir` e i file `01.m4a`, `02.m4a`, ecc. L'export resta in `PRIVATE_REVIEW` finché qualcuno lo guarda e approva. Non ci sono credenziali Instagram nel programma.
+Questi comandi copiano senza ricodifica i video v2 forniti dall'utente in `output/<pilot>/v2-reference/`. Mantengono i due pilot approvati come benchmark; non rigenerano il loro montaggio. Per una revisione di quelle storie servono i singoli filmati sorgente o una nuova scaletta nel formato del dossier TTC.
 
-## Controlli incorporati
+## GitHub Actions
 
-- Fonte HTTPS e card di origine presenti.
-- Segmenti parlati brevi, massimo 22 parole ciascuno.
-- Output verticale 1080×1920, traccia audio presente e durata massima 60 secondi.
-- Manifest con SHA-256 di video, copertina, caption e bozza originale.
+**Actions → Preview Il Torontino Reel → Run workflow** produce un artifact privato. `ttc` crea una nuova anteprima con Isabella; gli altri due input consegnano la copia esatta dei v2 di Instinct. Il workflow ha solo il permesso `contents: read`; non ha un token Instagram né un'azione di pubblicazione. La pagina Il Torontino è ancora in costruzione con Instinct.
 
-Prima di usare un dossier in una nuova data, aggiornare i fatti sul sito ufficiale e cambiare `as_of`. Le verifiche automatiche controllano il file, non la verità delle notizie.
+## Controlli editoriali
+
+I dati del pilot TTC sono legati alla [pagina ufficiale TTC](https://www.ttc.ca/riding-the-ttc/Updates/TTC-monthly-fare-capping). Prima di ogni pubblicazione verificare di nuovo fonte, data, testo italiano, traduzione inglese, clip, licenza e crediti. Le verifiche automatiche del renderer controllano il file, non i fatti della notizia.

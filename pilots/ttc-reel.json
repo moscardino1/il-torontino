@@ -1,0 +1,60 @@
+{
+  "id": "ttc",
+  "lane": "PRIMA PAGINA",
+  "source_name": "TTC",
+  "source_url": "https://www.ttc.ca/riding-the-ttc/Updates/TTC-monthly-fare-capping",
+  "as_of": "2026-12-28",
+  "voice": "it-IT-IsabellaNeural",
+  "caption": "TTC: dopo 47 viaggi pagati nello stesso mese, le corse successive sono gratuite per i clienti idonei. Usa sempre la stessa carta o lo stesso dispositivo: i conteggi non si sommano. I trasferimenti entro due ore contano come un solo viaggio pagato. Il conteggio riparte il primo del mese. Fonte: TTC, link qui sotto.",
+  "credits": [
+    "Sky's Trains · CC BY 3.0 · Wikimedia Commons",
+    "Lucastphotography · CC BY 4.0 · Wikimedia Commons"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/footage/ttc_509.webm",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:TTC_509_Harbourfront_Streetcar_on_Queen%27s_Quay_(March_2025)_001.webm",
+      "start": 0,
+      "headline": [{"text": "TTC: DOPO 47 CORSE", "highlight": "47"}, {"text": "LE ALTRE SONO GRATIS", "highlight": "GRATIS"}],
+      "english": "TTC: free rides after 47 paid trips in a month.",
+      "speech": "Se fai spesso la TTC, dopo quarantasette viaggi pagati nello stesso mese, i successivi sono gratis."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/footage/toronto_skyline.webm",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline.webm",
+      "start": 0,
+      "headline": [{"text": "PRESTO, DEBITO O CREDITO", "highlight": "PRESTO"}, {"text": "ANCHE SUL TELEFONO", "highlight": "TELEFONO"}],
+      "english": "PRESTO, debit or credit card, including mobile wallet.",
+      "speech": "Il limite vale con PRESTO, carta di debito o credito, anche nel portafoglio digitale del telefono."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/footage/ttc_509.webm",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:TTC_509_Harbourfront_Streetcar_on_Queen%27s_Quay_(March_2025)_001.webm",
+      "start": 3,
+      "headline": [{"text": "USA SEMPRE LA STESSA", "highlight": "STESSA"}, {"text": "CARTA O DEVICE", "highlight": "DEVICE"}],
+      "english": "Use the same card or device every time.",
+      "speech": "Se alterni carta fisica, telefono o smartwatch, i viaggi finiscono in conteggi separati e raggiungi più tardi la soglia."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/footage/toronto_skyline.webm",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline.webm",
+      "start": 1,
+      "headline": [{"text": "CAMBI ENTRO 2 ORE", "highlight": "2 ORE"}, {"text": "CONTANO COME UNO", "highlight": "UNO"}],
+      "english": "Transfers within two hours count as one paid trip.",
+      "speech": "Un trasferimento entro due ore conta come un solo viaggio pagato. Continua comunque a fare tap ogni volta che sali."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/footage/ttc_509.webm",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:TTC_509_Harbourfront_Streetcar_on_Queen%27s_Quay_(March_2025)_001.webm",
+      "start": 0,
+      "headline": [{"text": "IL CONTEGGIO RIPARTE", "highlight": "RIPARTE"}, {"text": "OGNI MESE", "highlight": "OGNI MESE"}],
+      "english": "The tally resets on the first day of each month.",
+      "speech": "Il conteggio riparte il primo giorno del mese. Non devi iscriverti né comprare un abbonamento per ottenere il beneficio."
+    }
+  ]
+}

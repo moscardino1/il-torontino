@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   preview:
-    runs-on: macos-15
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +34,8 @@ jobs:
       - name: Ensure video tools
         run: |
           if ! command -v ffmpeg || ! command -v ffprobe; then
-            brew install ffmpeg
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
           fi
       - name: Build private preview
         run: python -m tools.make_reel '${{ inputs.pilot }}'
@@ -43,9 +44,9 @@ jobs:
         with:
           name: torontino-${{ inputs.pilot }}-preview
           path: |
-            output/${{ inputs.pilot }}/preview/reel.mp4
-            output/${{ inputs.pilot }}/preview/cover.jpg
-            output/${{ inputs.pilot }}/preview/caption.txt
-            output/${{ inputs.pilot }}/preview/manifest.json
+            output/${{ inputs.pilot }}/*/reel.*
+            output/${{ inputs.pilot }}/*/cover.jpg
+            output/${{ inputs.pilot }}/*/caption.txt
+            output/${{ inputs.pilot }}/*/manifest.json
           retention-days: 7
           if-no-files-found: error

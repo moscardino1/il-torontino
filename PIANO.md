@@ -9,13 +9,13 @@ Toronto raccontata con occhi italiani: informazioni che cambiano la giornata o a
 | File | Uso possibile | Stato |
 | --- | --- | --- |
 | `ideas/costituzione/` | Missione, voce, regole e rubriche | Base editoriale |
-| `ideas/logo/IMG_5894.png` | Identità visiva blu, verde, nero e bianco | Da adattare a profilo e watermark |
+| `ideas/logo/IMG_5894.png` | Identità visiva blu, verde, nero e bianco | Logo usato nel nuovo renderer; previsto come foto profilo |
 | `ideas/esempi/Il-Torontino-Foto-01-TTC.png` | Prima pagina / TTC | Bozza, verificare fatti, data e fonte primaria |
 | `ideas/esempi/Il-Torontino-Foto-02-Express-Entry.png` | Visti & PR | Bozza, verificare regole e data con IRCC |
 | `ideas/esempi/Il-Torontino-Foto-03-Cittadinanza.png` | Ponte Italia | Bozza, verificare procedura e destinatari con fonte consolare |
 | `ideas/music_posts/` | Possibile rubrica musicale | Audio di estratti e mappa dei brani; da definire formato e diritti prima di pubblicare |
 
-Le tre bozze sono immagini quadrate bilingui. Il formato scelto è **reel**: le card sono riferimenti grafici e storyboard, non file pronti da pubblicare.
+Le tre bozze sono immagini quadrate bilingui. Il formato scelto è **reel**. I video v2 di Instinct in `references/` definiscono la direzione visiva; il nuovo reel TTC è in `output/ttc/v3/`.
 
 ## Rubriche per il lancio
 
@@ -34,7 +34,7 @@ Per ogni storia, preparare una scheda con: data e quartiere; fatto verificato e 
 3. **Impatto**: «cosa cambia per me» e azione eventualmente necessaria.
 4. **Chiusura**: fonte e data visibili; correzioni pubbliche se un fatto cambia.
 
-Voce: italiano naturale con termini inglesi usati davvero a Toronto; sottotitoli o seconda versione in inglese quando serve. Evitare doppioni di testo molto fitti sullo schermo. Il formato grafico attuale è riconoscibile, ma nei reel va alleggerito per la leggibilità su telefono.
+Voce femminile italiana Isabella di Edge TTS; sottotitoli inglesi brevi. Titoli italiani condensati in fasce nere, con parole verdi, riprese pertinenti e logo fedele all'originale.
 
 ## Flusso con Instinct
 
@@ -48,7 +48,7 @@ Riferimenti Meta: [sincronizzazione contatti](https://srt.facebook.com/help/inst
 
 ## Prossimi passi
 
-1. Rivedere le tre anteprime reel e i dossier in `pilots/`.
-2. Sostituire gli sfondi provvisori con filmati reali pertinenti e verificare i crediti.
-3. Decidere voce definitiva, ritmo e sottotitoli dopo l'ascolto delle anteprime.
+1. Rivedere il nuovo reel TTC e i due video v2 di Instinct come un set di lancio.
+2. Annotare eventuali modifiche a ritmo, voce, traduzioni e titoli.
+3. Usare il dossier TTC come modello per nuovi reel con filmati e fonti verificati.
 4. Quando il profilo sarà pronto, collegare il canale di pubblicazione e aggiungere un controllo di invio separato.

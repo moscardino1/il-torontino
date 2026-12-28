@@ -7,11 +7,12 @@ Notizie pratiche su Toronto raccontate con occhi italiani. Il formato principale
 - [Piano editoriale](PIANO.md)
 - [Revisione dei tre pilot](PILOT_REVIEW.md)
 - [Pipeline reel](PIPELINE.md)
-- [Dossier TTC](pilots/ttc.json), [Express Entry](pilots/express-entry.json), [cittadinanza](pilots/cittadinanza.json)
+- [Nuovo storyboard TTC](pilots/ttc-reel.json)
+- [Video v2 di Instinct](references/README.md)
 
 ## Anteprima privata
 
-Sul Mac:
+Localmente:
 
 ```bash
 python3 -m tools.make_reel ttc
