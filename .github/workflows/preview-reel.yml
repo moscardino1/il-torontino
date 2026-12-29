@@ -78,20 +78,27 @@ jobs:
           echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
           echo "MEDIA_NAME=$NAME" >> "$GITHUB_ENV"
 
+      # Pages needs a moment to propagate a new file to its edges. Meta fetches
+      # the URL itself, so wait until the file is served at full length and then
+      # give the CDN a settle period before handing the URL over.
       - name: Wait for the public URL to answer
         if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
         run: |
           set -euo pipefail
           URL="$MEDIA_PUBLIC_BASE/$MEDIA_NAME"
-          for i in $(seq 1 30); do
+          WANT=$(stat -c%s "output/${{ inputs.pilot }}/v4/reel.mp4")
+          for i in $(seq 1 40); do
             CODE=$(curl -s -o /dev/null -w '%{http_code}' -r 0-1023 "$URL" || true)
-            if [ "$CODE" = "200" ] || [ "$CODE" = "206" ]; then
-              echo "live: $URL"
+            LEN=$(curl -sI -m 20 "$URL" | awk 'tolower($1)=="content-length:"{print $2}' | tr -d '\r')
+            if [ "$CODE" = "206" ] && [ "$LEN" = "$WANT" ]; then
+              echo "served at full length: $URL ($LEN bytes)"
+              sleep 45
+              echo "settled, handing the URL to Meta"
               exit 0
             fi
-            echo "waiting for $URL ($CODE)"; sleep 10
+            echo "waiting for $URL (code=$CODE length=$LEN want=$WANT)"; sleep 10
           done
-          echo "::error::media URL never became reachable: $URL"
+          echo "::error::media URL never served at full length: $URL"
           exit 1
 
       - name: Publish to Instagram
