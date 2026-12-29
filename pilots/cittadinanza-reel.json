@@ -1,0 +1,119 @@
+{
+  "id": "cittadinanza",
+  "lane": "PONTE ITALIA",
+  "source_name": "CONSOLATO D'ITALIA A TORONTO",
+  "source_url": "https://constoronto.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/cittadinanza/acquisto-della-cittadinanza-per-beneficio-di-legge-figli-minori-nati-allestero/",
+  "as_of": "2026-12-29",
+  "voice": "it-IT-IsabellaNeural",
+  "caption": "Hai un figlio nato qui? Prima di prenotare al consolato, controlla: in molti casi è già italiano. Succede se un genitore o un nonno aveva solo la cittadinanza italiana, o se il genitore italiano ha vissuto 2 anni in Italia prima della nascita. Negli altri casi: dichiarazione al consolato entro 3 anni. Gratuita per le domande dal 2026, 250 euro negli altri casi. Anche quando è automatico, l'atto va trascritto. Fonte: Consolato d'Italia a Toronto, link qui sotto.",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY-SA 4.0/3.0 · pubblico dominio",
+    "Reza luke · Jchmrt · Maksim Sokolov · Geo Swan · Arild Vågen · Wladyslaw"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/passport.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Italian_Passport.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "CITTADINANZA:",
+          "highlight": ""
+        },
+        {
+          "text": "SPESSO È GIÀ ITALIANO",
+          "highlight": "GIÀ"
+        }
+      ],
+      "english": "Italian citizenship for children born abroad: often the child already is Italian.",
+      "speech": "Hai un figlio nato qui? Controlla prima di prenotare: in molti casi è già italiano."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/skyline.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "SE UN GENITORE O UN NONNO",
+          "highlight": ""
+        },
+        {
+          "text": "AVEVA SOLO QUELLA ITALIANA",
+          "highlight": "SOLO"
+        }
+      ],
+      "english": "If a parent or grandparent held only Italian citizenship.",
+      "speech": "Succede se un genitore o un nonno aveva solo la cittadinanza italiana."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/glass.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Glass_facades_in_downtown_Toronto_(in_sepia).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "O 2 ANNI IN ITALIA",
+          "highlight": "2 ANNI"
+        },
+        {
+          "text": "PRIMA DELLA NASCITA",
+          "highlight": ""
+        }
+      ],
+      "english": "Or the Italian parent lived 2 years in Italy before the birth.",
+      "speech": "O se il genitore italiano ha vissuto 2 anni in Italia prima della nascita."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/construction.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Construction_at_King_and_Parliament_streets,_viewed_from_Berkeley_Street,_Toronto_-c.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "ALTRIMENTI:",
+          "highlight": ""
+        },
+        {
+          "text": "DICHIARAZIONE ENTRO 3 ANNI",
+          "highlight": "3 ANNI"
+        }
+      ],
+      "english": "Otherwise: a declaration at the consulate within 3 years of the birth.",
+      "speech": "Negli altri casi: dichiarazione al consolato, entro 3 anni, con un genitore italiano per nascita."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/office.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Railway_August_2017_03.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "GRATUITA DAL 2026",
+          "highlight": "GRATUITA"
+        },
+        {
+          "text": "250 EURO NEGLI ALTRI CASI",
+          "highlight": "250 EURO"
+        }
+      ],
+      "english": "Free for applications from 2026. 250 euro per child in the other cases.",
+      "speech": "Gratuita per le domande dal 2026, 250 euro negli altri casi."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/skyline_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Skyline_bei_Nacht.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "L'ATTO VA TRASCRITTO",
+          "highlight": "TRASCRITTO"
+        }
+      ],
+      "english": "Even when it's automatic, the birth record still has to be transcribed.",
+      "speech": "Anche se è automatico, l'atto va trascritto al consolato."
+    }
+  ]
+}

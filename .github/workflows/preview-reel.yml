@@ -9,10 +9,9 @@ on:
         type: choice
         options:
           - ttc
-          - express-entry
           - cittadinanza
       publish:
-        description: Publish to Instagram after the preview (ttc only)
+        description: Publish to Instagram after the preview
         required: false
         default: 'false'
         type: choice
@@ -69,7 +68,7 @@ jobs:
       # from the `media` branch by GitHub Pages. One reel per push: the branch is
       # replaced each time, which keeps the repo small and the URL unambiguous.
       - name: Serve the reel publicly
-        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        if: ${{ inputs.publish == 'true' }}
         run: |
           set -euo pipefail
           REEL="output/${{ inputs.pilot }}/v4/reel.mp4"
@@ -95,7 +94,7 @@ jobs:
       # the URL itself, so wait until the file is served at full length and then
       # give the CDN a settle period before handing the URL over.
       - name: Wait for the public URL to answer
-        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        if: ${{ inputs.publish == 'true' }}
         run: |
           set -euo pipefail
           URL="$MEDIA_PUBLIC_BASE/$MEDIA_NAME"
@@ -151,14 +150,14 @@ jobs:
           python -m tools.diagnose_container "$MEDIA_PUBLIC_BASE/$MEDIA_NAME" || true
 
       - name: Publish to Instagram
-        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        if: ${{ inputs.publish == 'true' }}
         env:
           IG_TORONTINO_TOKEN: ${{ secrets.IG_TORONTINO_TOKEN }}
           IG_TORONTINO_USER_ID: ${{ secrets.IG_TORONTINO_USER_ID }}
-        run: python -m tools.publish_reel ttc
+        run: python -m tools.publish_reel ${{ inputs.pilot }}
 
       - name: Record post in history
-        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        if: ${{ inputs.publish == 'true' }}
         run: |
           if git diff --quiet -- data/post_history.json; then
             echo "no history change"

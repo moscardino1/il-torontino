@@ -39,7 +39,7 @@ def public_url() -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('pilot', choices=('ttc',))
+    parser.add_argument('pilot', choices=('ttc', 'cittadinanza'))
     parser.add_argument('--dry-run', action='store_true',
                         help='check credentials and history without publishing')
     args = parser.parse_args()

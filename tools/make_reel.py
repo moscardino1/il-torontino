@@ -174,11 +174,18 @@ async def edge_speech(text: str, voice: str, path: Path):
     await edge_tts.Communicate(text, voice).save(str(path))
 
 
+STILLS = {'.jpg', '.jpeg', '.png'}
+
+
 def encode_scene(visual: Path, overlay: Path, output: Path, start: float, duration: float):
     filter_graph = ('[0:v]fps=24,scale=1080:1920:force_original_aspect_ratio=increase,'
                     'crop=1080:1920,eq=contrast=1.04:saturation=1.08,setsar=1[bg];'
                     '[bg][1:v]overlay=0:0:format=auto,format=yuv420p[out]')
-    run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', str(start), '-i', str(visual),
+    if visual.suffix.lower() in STILLS:
+        source = ['-loop', '1', '-framerate', str(FPS), '-i', str(visual)]
+    else:
+        source = ['-stream_loop', '-1', '-ss', str(start), '-i', str(visual)]
+    run(['ffmpeg', '-v', 'error', '-y', *source,
          '-i', str(overlay), '-filter_complex', filter_graph, '-map', '[out]', '-t', f'{duration:.3f}',
          '-r', str(FPS), '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
          '-pix_fmt', 'yuv420p', str(output)])
@@ -242,14 +249,16 @@ def choose_music(duration: float) -> tuple[Path, dict]:
                    'metadata_sha256': digest(metadata_path)}
 
 
-def make_ttc():
+def make_reel(reel_id: str):
     if not all(shutil.which(tool) for tool in ('ffmpeg', 'ffprobe')):
         raise RuntimeError('ffmpeg and ffprobe are required')
-    spec = ROOT / 'pilots/ttc-reel.json'
+    spec = ROOT / f'pilots/{reel_id}-reel.json'
     story = json.loads(spec.read_text(encoding='utf-8'))
+    if story['id'] != reel_id:
+        raise ValueError(f'Pilot id does not match its file name: {story["id"]}')
     if story['voice'] != 'it-IT-IsabellaNeural':
         raise ValueError('The reviewed Italian female voice is pinned to Isabella')
-    out = ROOT / 'output/ttc/v4'
+    out = ROOT / f'output/{reel_id}/v4'
     out.mkdir(parents=True, exist_ok=True)
     audio_paths, video_paths, media_sources = [], [], []
     seen_headlines = set()
@@ -267,7 +276,7 @@ def make_ttc():
         audio_key = hashlib.sha256((story['voice'] + '\n' + scene['speech']).encode()).hexdigest()
         key_file = out / f'speech_{index:02}.sha256'
         if not (audio.is_file() and key_file.is_file() and key_file.read_text() == audio_key):
-            earlier = ROOT / 'output/ttc/v3' / audio.name
+            earlier = ROOT / f'output/{reel_id}/v3' / audio.name
             earlier_key = earlier.with_suffix('.sha256')
             if earlier.is_file() and earlier_key.is_file() and earlier_key.read_text() == audio_key:
                 shutil.copyfile(earlier, audio)
@@ -324,7 +333,7 @@ def make_ttc():
         caption += '\n' + line
     caption += '\nMusica: Nautico — ' + music_pick['track']
     (out / 'caption.txt').write_text(caption + '\n', encoding='utf-8')
-    receipt = {'id': 'ttc', 'version': 'v4', 'status': 'PRIVATE_REVIEW', 'voice': story['voice'],
+    receipt = {'id': reel_id, 'version': 'v4', 'status': 'PRIVATE_REVIEW', 'voice': story['voice'],
                'dimensions': list(SIZE), 'duration_seconds': round(seconds(reel), 2),
                'reel_sha256': digest(reel), 'source_sha256': digest(spec),
                'source_url': story['source_url'], 'footage': media_sources,
@@ -335,6 +344,6 @@ def make_ttc():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('id', choices=('ttc',))
+    parser.add_argument('id', choices=('ttc', 'cittadinanza'))
     args = parser.parse_args()
-    make_ttc()
+    make_reel(args.id)
