@@ -1,1 +1,18 @@
-{"audio":"nautico.m4a","audio_sha256":"28763b1db5447601ec9776740d3712adc04e49338e6a5d6bbd275bdac896d982","sample_rate":48000,"total_samples":31956000,"tracks":{"CN Tower":{"end_sample":10692000,"start_sample":8484000},"HIL V":{"end_sample":2496000,"start_sample":0},"JIRA":{"end_sample":12912000,"start_sample":10704000},"MIAMI XMAS":{"end_sample":15516000,"start_sample":12924000},"NAUSEA":{"end_sample":18408000,"start_sample":15528000},"Pitch it":{"end_sample":23184000,"start_sample":20112000},"Resorting":{"end_sample":5580000,"start_sample":2508000},"RomeDritta":{"end_sample":26268000,"start_sample":23196000},"SAFE WORLD":{"end_sample":29352000,"start_sample":26280000},"Tickets":{"end_sample":31956000,"start_sample":29364000},"mgltng":{"end_sample":8472000,"start_sample":5592000},"neve al sole":{"end_sample":20100000,"start_sample":18420000}},"version":"nautico-v3"}
+{
+  "version": "nautico-excerpts-mp3-v1",
+  "audio": "Nautico-excerpts.mp3",
+  "audio_sha256": "44171861c6061c4e48026c7cf78049a0a49f4e5809740ed3d7f38c96dea5b17b",
+  "sample_rate": 24000,
+  "total_samples": 11880000,
+  "tracks": {
+    "CN Tower": {"start_sample": 0, "end_sample": 1104000},
+    "JIRA": {"start_sample": 1128000, "end_sample": 2232000},
+    "MIAMI XMAS": {"start_sample": 2256000, "end_sample": 3552000},
+    "NAUSEA": {"start_sample": 3576000, "end_sample": 5016000},
+    "neve al sole": {"start_sample": 5040000, "end_sample": 5880000},
+    "Pitch it": {"start_sample": 5904000, "end_sample": 7440000},
+    "RomeDritta": {"start_sample": 7464000, "end_sample": 9000000},
+    "SAFE WORLD": {"start_sample": 9024000, "end_sample": 10560000},
+    "Tickets": {"start_sample": 10584000, "end_sample": 11880000}
+  }
+}

@@ -5,6 +5,9 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
+import random
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -198,6 +201,47 @@ def concat_audio(paths: list[Path], output: Path):
     run(args)
 
 
+def mean_audio_level(path: Path, duration: float, *, offset: float = 0) -> float:
+    result = subprocess.run(
+        ['ffmpeg', '-hide_banner', '-ss', str(offset), '-i', str(path), '-t', str(duration),
+         '-af', 'volumedetect', '-f', 'null', '-'], check=True, capture_output=True, text=True)
+    matches = re.findall(r'mean_volume: (-?[\d.]+|-inf) dB', result.stderr)
+    if not matches:
+        raise ValueError(f'Cannot measure audio level: {path}')
+    return float(matches[-1])
+
+
+def choose_music(duration: float) -> tuple[Path, dict]:
+    metadata_path = ROOT / 'ideas/music_posts/nautico.json'
+    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+    music = metadata_path.with_name(metadata['audio'])
+    if (metadata['version'] != 'nautico-excerpts-mp3-v1' or
+            metadata['sample_rate'] != 24000 or
+            digest(music) != metadata['audio_sha256'] or
+            abs(seconds(music) - metadata['total_samples'] / metadata['sample_rate']) > .1):
+        raise ValueError('Nautico audio and track metadata do not match')
+    rate = metadata['sample_rate']
+    windows = metadata['tracks']
+    previous_end = 0
+    eligible = []
+    for name, window in sorted(windows.items(), key=lambda item: item[1]['start_sample']):
+        start, end = window['start_sample'], window['end_sample']
+        if not (previous_end <= start < end <= metadata['total_samples']):
+            raise ValueError(f'Invalid Nautico track window: {name}')
+        previous_end = end
+        if (end - start) / rate >= duration + .1:
+            eligible.append((name, start / rate, end / rate))
+    if not eligible:
+        raise ValueError('No Nautico track is long enough for this reel')
+    chooser = random.SystemRandom()
+    name, start, end = chooser.choice(eligible)
+    room_ms = math.floor((end - start - duration) * 1000)
+    offset = start + chooser.randrange(room_ms + 1) / 1000
+    return music, {'track': name, 'offset_seconds': round(offset, 3),
+                   'source_sha256': metadata['audio_sha256'],
+                   'metadata_sha256': digest(metadata_path)}
+
+
 def make_ttc():
     if not all(shutil.which(tool) for tool in ('ffmpeg', 'ffprobe')):
         raise RuntimeError('ffmpeg and ffprobe are required')
@@ -205,7 +249,7 @@ def make_ttc():
     story = json.loads(spec.read_text(encoding='utf-8'))
     if story['voice'] != 'it-IT-IsabellaNeural':
         raise ValueError('The reviewed Italian female voice is pinned to Isabella')
-    out = ROOT / 'output/ttc/v3'
+    out = ROOT / 'output/ttc/v4'
     out.mkdir(parents=True, exist_ok=True)
     audio_paths, video_paths, media_sources = [], [], []
     for index, scene in enumerate(story['scenes'], start=1):
@@ -218,7 +262,12 @@ def make_ttc():
         audio_key = hashlib.sha256((story['voice'] + '\n' + scene['speech']).encode()).hexdigest()
         key_file = out / f'speech_{index:02}.sha256'
         if not (audio.is_file() and key_file.is_file() and key_file.read_text() == audio_key):
-            asyncio.run(edge_speech(scene['speech'], story['voice'], audio))
+            earlier = ROOT / 'output/ttc/v3' / audio.name
+            earlier_key = earlier.with_suffix('.sha256')
+            if earlier.is_file() and earlier_key.is_file() and earlier_key.read_text() == audio_key:
+                shutil.copyfile(earlier, audio)
+            else:
+                asyncio.run(edge_speech(scene['speech'], story['voice'], audio))
             key_file.write_text(audio_key)
         if not any(stream['codec_type'] == 'audio' for stream in probe(audio)['streams']):
             raise ValueError(f'No narration for scene {index}')
@@ -239,8 +288,23 @@ def make_ttc():
     concat_video(video_paths, silent)
     concat_audio(audio_paths, narration)
     reel = out / 'reel.mp4'
+    reel_duration = seconds(silent)
+    music, music_pick = choose_music(reel_duration)
+    voice_level = mean_audio_level(narration, seconds(narration))
+    bed_level = mean_audio_level(music, reel_duration, offset=music_pick['offset_seconds'])
+    if not math.isfinite(voice_level) or not math.isfinite(bed_level):
+        raise ValueError('Nautico mix has silent input')
+    bed_gain = voice_level - bed_level - 18
+    fade_start = max(0, reel_duration - .6)
+    mix = (f'[1:a]apad=whole_dur={reel_duration:.3f},atrim=duration={reel_duration:.3f}[voice];'
+           f'[2:a]atrim=duration={reel_duration:.3f},asetpts=PTS-STARTPTS,'
+           f'volume={bed_gain:.2f}dB,afade=t=in:st=0:d=0.2,'
+           f'afade=t=out:st={fade_start:.3f}:d=0.6[bed];'
+           '[voice][bed]amix=inputs=2:duration=first:normalize=0,'
+           'alimiter=limit=0.89:attack=5:release=50:level=false[a]')
     run(['ffmpeg', '-v', 'error', '-y', '-i', str(silent), '-i', str(narration),
-         '-filter_complex', '[1:a]apad=pad_dur=5[a]', '-map', '0:v', '-map', '[a]',
+         '-ss', str(music_pick['offset_seconds']), '-i', str(music),
+         '-filter_complex', mix, '-map', '0:v', '-map', '[a]',
          '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{seconds(silent):.3f}',
          '-movflags', '+faststart', str(reel)])
     cover = out / 'cover.jpg'
@@ -253,11 +317,13 @@ def make_ttc():
     caption = story['caption'] + '\n\n' + story['source_url']
     for line in story['credits']:
         caption += '\n' + line
+    caption += '\nMusica: Nautico — ' + music_pick['track']
     (out / 'caption.txt').write_text(caption + '\n', encoding='utf-8')
-    receipt = {'id': 'ttc', 'version': 'v3', 'status': 'PRIVATE_REVIEW', 'voice': story['voice'],
+    receipt = {'id': 'ttc', 'version': 'v4', 'status': 'PRIVATE_REVIEW', 'voice': story['voice'],
                'dimensions': list(SIZE), 'duration_seconds': round(seconds(reel), 2),
                'reel_sha256': digest(reel), 'source_sha256': digest(spec),
-               'source_url': story['source_url'], 'footage': media_sources}
+               'source_url': story['source_url'], 'footage': media_sources,
+               'music': {**music_pick, 'gain_db': round(bed_gain, 2)}}
     (out / 'manifest.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps({'reel': str(reel), 'cover': str(cover), **receipt}, indent=2))
 

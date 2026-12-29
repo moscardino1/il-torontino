@@ -9,7 +9,7 @@ python3 -m pip install -r requirements.txt
 python3 -m tools.make_reel ttc
 ```
 
-Servono Python 3.10+, ffmpeg e ffprobe. L'input editoriale è `pilots/ttc-reel.json`. Le clip e le attribuzioni sono in `assets/footage/`. L'output privato è `output/ttc/v3/`: `reel.mp4`, `cover.jpg`, `caption.txt`, `manifest.json`. Il render misura durata, tracce e dimensioni; il manifest registra gli hash dei media sorgente. Edge TTS riceve solo il testo parlato delle scene per sintetizzare Isabella. L'audio viene riutilizzato nei render successivi se voce e testo non cambiano.
+Servono Python 3.10+, ffmpeg e ffprobe. L'input editoriale è `pilots/ttc-reel.json`. Le clip e le attribuzioni sono in `assets/footage/`. L'output privato è `output/ttc/v4/`: `reel.mp4`, `cover.jpg`, `caption.txt`, `manifest.json`. Il render misura durata, tracce e dimensioni; il manifest registra gli hash dei media sorgente. Edge TTS riceve solo il testo parlato delle scene per sintetizzare Isabella. L'audio viene riutilizzato nei render successivi se voce e testo non cambiano. La base musicale viene scelta casualmente tra i brani abbastanza lunghi mappati in `ideas/music_posts/nautico.json`; il file `Nautico-excerpts.mp3` contiene gli ultimi nove brani della raccolta originale. Il titolo e l'offset scelti sono salvati nel manifest e il credito musicale nella caption.
 
 ## Riferimenti Instinct
 

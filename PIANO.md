@@ -15,7 +15,7 @@ Toronto raccontata con occhi italiani: informazioni che cambiano la giornata o a
 | `ideas/esempi/Il-Torontino-Foto-03-Cittadinanza.png` | Ponte Italia | Bozza, verificare procedura e destinatari con fonte consolare |
 | `ideas/music_posts/` | Possibile rubrica musicale | Audio di estratti e mappa dei brani; da definire formato e diritti prima di pubblicare |
 
-Le tre bozze sono immagini quadrate bilingui. Il formato scelto è **reel**. I video v2 di Instinct in `references/` definiscono la direzione visiva; il nuovo reel TTC è in `output/ttc/v3/`.
+Le tre bozze sono immagini quadrate bilingui. Il formato scelto è **reel**. I video v2 di Instinct in `references/` definiscono la direzione visiva; il nuovo reel TTC con Isabella e una base Nautico è in `output/ttc/v4/`.
 
 ## Rubriche per il lancio
 
