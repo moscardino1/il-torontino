@@ -100,7 +100,7 @@ jobs:
             LEN=$(curl -sI -m 20 "$URL" | awk 'tolower($1)=="content-length:"{print $2}' | tr -d '\r')
             if [ "$CODE" = "206" ] && [ "$LEN" = "$WANT" ]; then
               echo "served at full length: $URL ($LEN bytes)"
-              sleep 45
+              sleep 150
               echo "settled, handing the URL to Meta"
               exit 0
             fi
