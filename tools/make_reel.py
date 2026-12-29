@@ -333,22 +333,8 @@ def make_ttc():
     print(json.dumps({'reel': str(reel), 'cover': str(cover), **receipt}, indent=2))
 
 
-def copy_reference(story_id: str):
-    reference = ROOT / 'references' / f'{story_id}-v2.mov'
-    if not reference.is_file():
-        raise ValueError(f'Missing reference: {reference}')
-    out = ROOT / 'output' / story_id / 'v2-reference'
-    out.mkdir(parents=True, exist_ok=True)
-    target = out / 'reel.mov'
-    shutil.copyfile(reference, target)
-    receipt = {'id': story_id, 'version': 'instinct-v2-reference', 'status': 'REFERENCE',
-               'duration_seconds': round(seconds(target), 2), 'sha256': digest(target)}
-    (out / 'manifest.json').write_text(json.dumps(receipt, indent=2) + '\n')
-    print(json.dumps({'reel': str(target), **receipt}, indent=2))
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('id', choices=('ttc', 'express-entry', 'cittadinanza'))
+    parser.add_argument('id', choices=('ttc',))
     args = parser.parse_args()
-    make_ttc() if args.id == 'ttc' else copy_reference(args.id)
+    make_ttc()

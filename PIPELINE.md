@@ -1,6 +1,6 @@
 # Pipeline reel de Il Torontino
 
-I video forniti da Instinct, in `references/`, sono il riferimento visivo. Il nuovo renderer usa il logo vero, i colori campionati dal suo PNG, il carattere condensato, riprese nitide, titoli italiani brevi con parole verdi, sottotitoli inglesi e la voce femminile italiana `it-IT-IsabellaNeural` di Edge TTS.
+I video v2 forniti da Instinct sono stati il riferimento visivo; non sono più nel repo. Il renderer usa il logo vero, i colori campionati dal suo PNG, il carattere condensato, riprese nitide, titoli italiani brevi con parole verdi, sottotitoli inglesi e la voce femminile italiana `it-IT-IsabellaNeural` di Edge TTS.
 
 ## Produrre il pilot TTC
 

@@ -8,7 +8,6 @@ Notizie pratiche su Toronto raccontate con occhi italiani. Il formato principale
 - [Revisione dei tre pilot](PILOT_REVIEW.md)
 - [Pipeline reel](PIPELINE.md)
 - [Nuovo storyboard TTC](pilots/ttc-reel.json)
-- [Video v2 di Instinct](references/README.md)
 
 ## Anteprima privata
 

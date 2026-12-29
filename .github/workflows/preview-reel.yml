@@ -9,8 +9,6 @@ on:
         type: choice
         options:
           - ttc
-          - express-entry
-          - cittadinanza
       publish:
         description: Publish to Instagram after the preview (ttc only)
         required: false
