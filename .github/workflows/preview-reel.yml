@@ -75,7 +75,7 @@ jobs:
           git add "$NAME"
           git commit -q -m "media $NAME"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" media
-          echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${{ github.repository }}" >> "$GITHUB_ENV"
+          echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
           echo "MEDIA_NAME=$NAME" >> "$GITHUB_ENV"
 
       - name: Wait for the public URL to answer
