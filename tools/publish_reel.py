@@ -7,8 +7,8 @@ a reel whose hash is already in data/post_history.json, publishes through the
 Instagram API with Instagram Login, then records media id, permalink and hash.
 
 Meta needs a public HTTPS URL, so the reel must already be served somewhere: the
-workflow pushes it to the media branch served by GitHub Pages and passes the URL
-in MEDIA_PUBLIC_BASE.
+workflow pushes a smaller copy to the media branch served by GitHub Pages and
+passes its base URL and exact file name in MEDIA_PUBLIC_BASE and MEDIA_NAME.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -28,11 +29,12 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def public_url(reel: Path) -> str:
+def public_url() -> str:
     base = os.getenv('MEDIA_PUBLIC_BASE', '').rstrip('/')
-    if not base:
-        raise SystemExit('MEDIA_PUBLIC_BASE is not set: Meta needs a public URL for the video')
-    return f'{base}/{reel.name}'
+    name = os.getenv('MEDIA_NAME', '')
+    if not base.startswith('https://') or not re.fullmatch(r'reel-[0-9a-f]{12}\.mp4', name):
+        raise SystemExit('MEDIA_PUBLIC_BASE or MEDIA_NAME is missing or invalid')
+    return f'{base}/{name}'
 
 
 def main() -> int:
@@ -64,7 +66,7 @@ def main() -> int:
     print(json.dumps({'account': account, 'publishing_limit': instagram_graph.publishing_limit()},
                      indent=2), flush=True)
 
-    url = public_url(reel)
+    url = public_url()
     if args.dry_run:
         print(json.dumps({'status': 'DRY_RUN_OK', 'reel_sha256': reel_hash, 'video_url': url},
                          indent=2))
