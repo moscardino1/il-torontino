@@ -11,9 +11,17 @@ on:
           - ttc
           - express-entry
           - cittadinanza
+      publish:
+        description: Publish to Instagram after the preview (ttc only)
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: torontino-preview-${{ inputs.pilot }}
@@ -25,8 +33,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -50,3 +56,21 @@ jobs:
             output/${{ inputs.pilot }}/*/manifest.json
           retention-days: 7
           if-no-files-found: error
+      - name: Publish to Instagram
+        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        env:
+          IG_TORONTINO_TOKEN: ${{ secrets.IG_TORONTINO_TOKEN }}
+          IG_TORONTINO_USER_ID: ${{ secrets.IG_TORONTINO_USER_ID }}
+        run: python -m tools.publish_reel ttc
+      - name: Record post in history
+        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        run: |
+          if git diff --quiet -- data/post_history.json; then
+            echo "no history change"
+            exit 0
+          fi
+          git config user.name "il-torontino-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/post_history.json
+          git commit -m "post history: ${{ inputs.pilot }}"
+          git push

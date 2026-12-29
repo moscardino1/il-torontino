@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZE = (720, 1280)
+SIZE = (1080, 1920)
 FPS = 24
 BLACK = (12, 13, 17)
 BLUE = (25, 79, 195)
@@ -80,25 +80,25 @@ def headline_bar(draw: ImageDraw.ImageDraw, item: dict, x: int, y: int, *, cover
     accent = item.get('highlight', '').upper()
     if accent and accent not in content:
         raise ValueError(f'Highlight missing from headline: {accent}')
-    max_width = SIZE[0] - x - 24
-    for size in range(62 if cover else 54, 30, -2):
+    max_width = SIZE[0] - x - 36
+    for size in range(93 if cover else 81, 45, -2):
         face = condensed(size)
-        if draw.textlength(content, font=face) + 32 <= max_width:
+        if draw.textlength(content, font=face) + 48 <= max_width:
             break
     else:
         raise ValueError(f'Headline is too long: {content}')
-    width = round(draw.textlength(content, font=face)) + 32
-    height = size + 14
+    width = round(draw.textlength(content, font=face)) + 48
+    height = size + 21
     draw.rectangle((x, y, x + width, y + height), fill=BLACK)
     before, after = (content.split(accent, 1) if accent else (content, ''))
-    left = x + 13
-    draw.text((left, y - 3), before, font=face, fill=WHITE)
+    left = x + 20
+    draw.text((left, y - 5), before, font=face, fill=WHITE)
     left += draw.textlength(before, font=face)
     if accent:
-        draw.text((left, y - 3), accent, font=face, fill=GREEN)
+        draw.text((left, y - 5), accent, font=face, fill=GREEN)
         left += draw.textlength(accent, font=face)
     if after:
-        draw.text((left, y - 3), after, font=face, fill=WHITE)
+        draw.text((left, y - 5), after, font=face, fill=WHITE)
     return height
 
 
@@ -122,50 +122,50 @@ def scene_overlay(story: dict, scene: dict, path: Path):
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, SIZE[0], 5), fill=GREEN)
     lane = story['lane']
-    lane_face = condensed(25)
-    lane_width = round(draw.textlength(lane, font=lane_face)) + 22
-    draw.rectangle((30, 45, 30 + lane_width, 78), fill=BLUE)
-    draw.text((41, 44), lane, font=lane_face, fill=WHITE)
-    paste_logo(canvas, width=142, top=24)
+    lane_face = condensed(38)
+    lane_width = round(draw.textlength(lane, font=lane_face)) + 33
+    draw.rectangle((45, 68, 45 + lane_width, 117), fill=BLUE)
+    draw.text((62, 66), lane, font=lane_face, fill=WHITE)
+    paste_logo(canvas, width=213, top=36)
     cover = scene['type'] == 'cover'
-    y = 196 if cover else 695
+    y = 294 if cover else 1043
     if not cover:
-        draw.rectangle((30, y - 43, 30 + lane_width, y - 13), fill=BLACK)
-        draw.text((39, y - 45), lane, font=condensed(23), fill=GREEN)
+        draw.rectangle((45, y - 65, 45 + lane_width, y - 20), fill=BLACK)
+        draw.text((59, y - 68), lane, font=condensed(35), fill=GREEN)
     for item in scene['headline']:
-        y += headline_bar(draw, item, 30, y, cover=cover) + 6
-    face = subtitle_font(25)
-    english = wrap(draw, scene['english'], face, 650)
+        y += headline_bar(draw, item, 45, y, cover=cover) + 9
+    face = subtitle_font(38)
+    english = wrap(draw, scene['english'], face, 975)
     if len(english) > 2:
         raise ValueError('English subtitle exceeds two lines')
-    sub_y = 944 if cover else max(932, y + 18)
-    height = 22 + len(english) * 34
-    draw.rounded_rectangle((30, sub_y, 690, sub_y + height), radius=8, fill=(0, 0, 0, 195))
+    sub_y = 1416 if cover else max(1398, y + 27)
+    height = 33 + len(english) * 51
+    draw.rounded_rectangle((45, sub_y, 1035, sub_y + height), radius=12, fill=(0, 0, 0, 195))
     for index, row in enumerate(english):
         x = round((SIZE[0] - draw.textlength(row, font=face)) / 2)
-        draw.text((x, sub_y + 9 + index * 34), row, font=face, fill=WHITE)
+        draw.text((x, sub_y + 14 + index * 51), row, font=face, fill=WHITE)
     canvas.save(path)
 
 
 def end_card(story: dict, path: Path):
     canvas = Image.new('RGBA', SIZE, BLACK + (255,))
     draw = ImageDraw.Draw(canvas)
-    paste_logo(canvas, width=420, top=145)
+    paste_logo(canvas, width=630, top=218)
     source = 'FONTE: ' + story['source_name'].upper()
-    for size in range(82, 48, -2):
+    for size in range(123, 72, -2):
         face = condensed(size)
-        if draw.textlength(source, font=face) < 675:
+        if draw.textlength(source, font=face) < 1013:
             break
     width = draw.textlength(source, font=face)
-    draw.text(((SIZE[0] - width) / 2, 705), source, font=face, fill=WHITE)
-    draw.rectangle((318, 812, 402, 817), fill=GREEN)
-    handle = '@ILTORONTINO'
-    face = condensed(48)
-    draw.text(((SIZE[0] - draw.textlength(handle, font=face)) / 2, 855), handle, font=face, fill=GREEN)
-    small = subtitle_font(18)
+    draw.text(((SIZE[0] - width) / 2, 1058), source, font=face, fill=WHITE)
+    draw.rectangle((477, 1218, 603, 1226), fill=GREEN)
+    handle = '@thetorontino'
+    face = condensed(72)
+    draw.text(((SIZE[0] - draw.textlength(handle, font=face)) / 2, 1283), handle, font=face, fill=GREEN)
+    small = subtitle_font(27)
     for index, line in enumerate(story['credits'] + [f"Dati: {story['source_name']} · {story['as_of']}"]):
         draw.text(((SIZE[0] - draw.textlength(line, font=small)) / 2,
-                   1155 + index * 25), line, font=small, fill=WHITE)
+                   1733 + index * 38), line, font=small, fill=WHITE)
     canvas.convert('RGB').save(path, quality=95)
 
 
@@ -175,8 +175,8 @@ async def edge_speech(text: str, voice: str, path: Path):
 
 
 def encode_scene(visual: Path, overlay: Path, output: Path, start: float, duration: float):
-    filter_graph = ('[0:v]fps=24,scale=720:1280:force_original_aspect_ratio=increase,'
-                    'crop=720:1280,eq=contrast=1.04:saturation=1.08,setsar=1[bg];'
+    filter_graph = ('[0:v]fps=24,scale=1080:1920:force_original_aspect_ratio=increase,'
+                    'crop=1080:1920,eq=contrast=1.04:saturation=1.08,setsar=1[bg];'
                     '[bg][1:v]overlay=0:0:format=auto,format=yuv420p[out]')
     run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', str(start), '-i', str(visual),
          '-i', str(overlay), '-filter_complex', filter_graph, '-map', '[out]', '-t', f'{duration:.3f}',
@@ -252,7 +252,12 @@ def make_ttc():
     out = ROOT / 'output/ttc/v4'
     out.mkdir(parents=True, exist_ok=True)
     audio_paths, video_paths, media_sources = [], [], []
+    seen_headlines = set()
     for index, scene in enumerate(story['scenes'], start=1):
+        signature = ' '.join(item['text'] for item in scene['headline']).strip().upper()
+        if signature in seen_headlines:
+            raise ValueError(f'Scene {index} repeats an earlier headline: {signature}')
+        seen_headlines.add(signature)
         visual = ROOT / scene['visual']
         if not visual.is_file() or not scene['visual_source'].startswith('https://commons.wikimedia.org/'):
             raise ValueError(f'Missing verified Commons footage for scene {index}')
