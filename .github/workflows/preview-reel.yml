@@ -109,25 +109,29 @@ jobs:
           echo "::error::media URL never served at full length: $URL"
           exit 1
 
-      - name: Serve a tiny known-good clip next to the reel
+      - name: Serve the reel and a known-good clip for the diagnostic
         if: ${{ inputs.diagnose == 'true' }}
         run: |
           set -euo pipefail
+          REEL="output/${{ inputs.pilot }}/v4/reel.mp4"
+          NAME="reel-$(sha256sum "$REEL" | cut -c1-12).mp4"
           ffmpeg -v error -f lavfi -i color=c=blue:s=1080x1920:d=6:r=24 \
                  -f lavfi -i sine=frequency=440:duration=6 \
                  -shortest -c:v libx264 -crf 28 -pix_fmt yuv420p -c:a aac \
                  /tmp/known_good.mp4 -y
-          cp /tmp/known_good.mp4 "/tmp/media/known_good.mp4" 2>/dev/null || true
+          rm -rf /tmp/media && mkdir -p /tmp/media
+          cp "$REEL" "/tmp/media/$NAME"
+          cp /tmp/known_good.mp4 /tmp/media/known_good.mp4
           cd /tmp/media
-          git init -q -b media 2>/dev/null || true
+          git init -q -b media
           git config user.name "il-torontino-bot"
           git config user.email "actions@users.noreply.github.com"
-          cp /tmp/known_good.mp4 .
-          git add known_good.mp4
-          git commit -q -m "known good clip" || true
+          git add -A
+          git commit -q -m "diagnostic media"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" media
           echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
-          sleep 60
+          echo "MEDIA_NAME=$NAME" >> "$GITHUB_ENV"
+          sleep 75
 
       - name: Diagnose containers
         if: ${{ inputs.diagnose == 'true' }}
