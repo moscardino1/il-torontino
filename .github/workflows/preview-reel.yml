@@ -9,6 +9,8 @@ on:
         type: choice
         options:
           - ttc
+          - express-entry
+          - cittadinanza
       publish:
         description: Publish to Instagram after the preview (ttc only)
         required: false
@@ -54,12 +56,51 @@ jobs:
             output/${{ inputs.pilot }}/*/manifest.json
           retention-days: 7
           if-no-files-found: error
+
+      # Instagram Login only accepts a public video_url, so the reel is served
+      # from the `media` branch by GitHub Pages. One reel per push: the branch is
+      # replaced each time, which keeps the repo small and the URL unambiguous.
+      - name: Serve the reel publicly
+        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        run: |
+          set -euo pipefail
+          REEL="output/${{ inputs.pilot }}/v4/reel.mp4"
+          NAME="reel-$(sha256sum "$REEL" | cut -c1-12).mp4"
+          rm -rf /tmp/media && mkdir -p /tmp/media
+          cp "$REEL" "/tmp/media/$NAME"
+          cd /tmp/media
+          git init -q -b media
+          git config user.name "il-torontino-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$NAME"
+          git commit -q -m "media $NAME"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" media
+          echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${{ github.repository }}" >> "$GITHUB_ENV"
+          echo "MEDIA_NAME=$NAME" >> "$GITHUB_ENV"
+
+      - name: Wait for the public URL to answer
+        if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
+        run: |
+          set -euo pipefail
+          URL="$MEDIA_PUBLIC_BASE/$MEDIA_NAME"
+          for i in $(seq 1 30); do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' -r 0-1023 "$URL" || true)
+            if [ "$CODE" = "200" ] || [ "$CODE" = "206" ]; then
+              echo "live: $URL"
+              exit 0
+            fi
+            echo "waiting for $URL ($CODE)"; sleep 10
+          done
+          echo "::error::media URL never became reachable: $URL"
+          exit 1
+
       - name: Publish to Instagram
         if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
         env:
           IG_TORONTINO_TOKEN: ${{ secrets.IG_TORONTINO_TOKEN }}
           IG_TORONTINO_USER_ID: ${{ secrets.IG_TORONTINO_USER_ID }}
         run: python -m tools.publish_reel ttc
+
       - name: Record post in history
         if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
         run: |

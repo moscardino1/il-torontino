@@ -1,11 +1,11 @@
 """Instagram publishing for Il Torontino.
 
 Instagram API with Instagram Login: host graph.instagram.com, Instagram User
-access token, no Facebook Page involved. The video is uploaded straight to Meta
-with a resumable upload session, so the reel never needs a public URL.
+access token, no Facebook Page involved.
 
-Ported from cronispherender's tools/instagram_graph.py (_publish_video_file),
-which runs the same flow against graph.facebook.com with a Page-linked token.
+The container endpoint on this API only accepts video_url, a public HTTPS URL
+that Meta fetches itself; the resumable upload session that exists on the
+Facebook Login API is not available here. So the caller must hand over a URL.
 
 Never retry media_publish after an ambiguous response: reconcile with the post
 history first, or the reel can go out twice.
@@ -15,7 +15,6 @@ from __future__ import annotations
 import os
 import time
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 
@@ -83,45 +82,26 @@ def _wait_until_ready(container: str, token: str, version: str,
     raise InstagramError(f'Timed out waiting for media container {container}')
 
 
-def _upload_session_ok(uri: str) -> bool:
-    target = urlparse(uri)
-    host = (target.hostname or '').lower()
-    allowed = ('rupload.facebook.com', 'rupload.instagram.com')
-    return (target.scheme == 'https' and host in allowed and target.port in {None, 443}
-            and not target.username and not target.password)
-
-
-def publish_reel(video_path: str, caption: str, cover_path: str | None = None) -> dict:
-    """Upload and publish one reel. Returns the receipt to store in post history."""
+def publish_reel(video_url: str, caption: str, cover_url: str | None = None) -> dict:
+    """Publish one reel from a public HTTPS URL. Returns the receipt to store."""
     token, user, version = _credentials()
-    path = Path(video_path)
-    size = path.stat().st_size
-    if not 0 < size <= 1_000_000_000:
-        raise InstagramError('Video file size is outside the upload limit')
+    if not video_url.startswith('https://'):
+        raise InstagramError('video_url must be a public HTTPS URL')
 
     base = f'{HOST}/{version}/{user}'
     payload = {
         'media_type': 'REELS',
-        'upload_type': 'resumable',
         'access_token': token,
         'caption': caption.strip()[:CAPTION_LIMIT],
         'share_to_feed': 'true',
+        'video_url': video_url,
     }
+    if cover_url:
+        payload['cover_url'] = cover_url
     created = _json_or_error(requests.post(base + '/media', data=payload, timeout=(5, 30)))
     container = str(created.get('id', ''))
-    uri = str(created.get('uri', ''))
-    if not container.isdigit() or not _upload_session_ok(uri):
-        raise InstagramError('Meta did not return a valid direct-upload session')
-
-    with path.open('rb') as stream:
-        uploaded = _json_or_error(requests.post(uri, data=stream, headers={
-            'Authorization': f'OAuth {token}',
-            'offset': '0',
-            'file_size': str(size),
-            'Content-Type': 'application/octet-stream',
-        }, timeout=(5, 300), allow_redirects=False))
-    if uploaded.get('success') is not True:
-        raise InstagramError('Meta did not acknowledge the video upload')
+    if not container.isdigit():
+        raise InstagramError(f'Meta did not return a media container: {created}')
 
     _wait_until_ready(container, token, version)
 
@@ -142,4 +122,5 @@ def publish_reel(video_path: str, caption: str, cover_path: str | None = None) -
         permalink = ''
 
     return {'media_id': media_id, 'permalink': permalink, 'container_id': container,
-            'username': check_credentials().get('username', '')}
+            'username': check_credentials().get('username', ''),
+            'video_url': video_url}
