@@ -73,9 +73,13 @@ jobs:
         run: |
           set -euo pipefail
           REEL="output/${{ inputs.pilot }}/v4/reel.mp4"
-          NAME="reel-$(sha256sum "$REEL" | cut -c1-12).mp4"
+          # Meta has to download this file itself, and a 44 MB fetch from Pages
+          # kept failing while a 72 KB one succeeded, so publish a lighter copy.
+          ffmpeg -v error -i "$REEL" -c:v libx264 -crf 28 -preset veryfast \
+                 -c:a aac -b:a 128k -movflags +faststart /tmp/publish.mp4 -y
+          NAME="reel-$(sha256sum /tmp/publish.mp4 | cut -c1-12).mp4"
           rm -rf /tmp/media && mkdir -p /tmp/media
-          cp "$REEL" "/tmp/media/$NAME"
+          cp /tmp/publish.mp4 "/tmp/media/$NAME"
           cd /tmp/media
           git init -q -b media
           git config user.name "il-torontino-bot"
