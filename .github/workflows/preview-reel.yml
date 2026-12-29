@@ -19,6 +19,14 @@ on:
         options:
           - 'false'
           - 'true'
+      diagnose:
+        description: Container diagnostic only, never publishes
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -100,6 +108,38 @@ jobs:
           done
           echo "::error::media URL never served at full length: $URL"
           exit 1
+
+      - name: Serve a tiny known-good clip next to the reel
+        if: ${{ inputs.diagnose == 'true' }}
+        run: |
+          set -euo pipefail
+          ffmpeg -v error -f lavfi -i color=c=blue:s=1080x1920:d=6:r=24 \
+                 -f lavfi -i sine=frequency=440:duration=6 \
+                 -shortest -c:v libx264 -crf 28 -pix_fmt yuv420p -c:a aac \
+                 /tmp/known_good.mp4 -y
+          cp /tmp/known_good.mp4 "/tmp/media/known_good.mp4" 2>/dev/null || true
+          cd /tmp/media
+          git init -q -b media 2>/dev/null || true
+          git config user.name "il-torontino-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp /tmp/known_good.mp4 .
+          git add known_good.mp4
+          git commit -q -m "known good clip" || true
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" media
+          echo "MEDIA_PUBLIC_BASE=https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+          sleep 60
+
+      - name: Diagnose containers
+        if: ${{ inputs.diagnose == 'true' }}
+        env:
+          IG_TORONTINO_TOKEN: ${{ secrets.IG_TORONTINO_TOKEN }}
+          IG_TORONTINO_USER_ID: ${{ secrets.IG_TORONTINO_USER_ID }}
+        run: |
+          set -euo pipefail
+          echo "=== known good clip ==="
+          python -m tools.diagnose_container "$MEDIA_PUBLIC_BASE/known_good.mp4" || true
+          echo "=== the real reel ==="
+          python -m tools.diagnose_container "$MEDIA_PUBLIC_BASE/$MEDIA_NAME" || true
 
       - name: Publish to Instagram
         if: ${{ inputs.publish == 'true' && inputs.pilot == 'ttc' }}
