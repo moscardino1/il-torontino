@@ -27,3 +27,9 @@ Questi comandi copiano senza ricodifica i video v2 forniti dall'utente in `outpu
 ## Controlli editoriali
 
 I dati del pilot TTC sono legati alla [pagina ufficiale TTC](https://www.ttc.ca/riding-the-ttc/Updates/TTC-monthly-fare-capping). Prima di ogni pubblicazione verificare di nuovo fonte, data, testo italiano, traduzione inglese, clip, licenza e crediti. Le verifiche automatiche del renderer controllano il file, non i fatti della notizia.
+
+## Caption rules
+
+Every reel caption ends with one compact line of hashtags, never a wall: `toronto`, `gta` and `torontolife` first, then up to three topic tags for the story (for example `ttc`, `capodanno`, `cittadinanza`). Six tags maximum.
+
+The tags live in the pilot dossier under `hashtags`, and `tools.make_reel` builds the line itself: it prepends the three local tags, refuses anything that is not a single lowercase word, caps the line at six and refuses a pilot that supplies no topic tag. The caption body also names the city, the neighbourhood or the operator plainly, so the text itself carries the search terms.

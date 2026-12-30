@@ -178,6 +178,9 @@ async def edge_speech(text: str, voice: str, path: Path):
     await edge_tts.Communicate(text, voice).save(str(path))
 
 
+LOCAL_TAGS = ('toronto', 'gta', 'torontolife')
+MAX_TAGS = 6
+
 STILLS = {'.jpg', '.jpeg', '.png'}
 
 
@@ -251,6 +254,30 @@ def choose_music(duration: float) -> tuple[Path, dict]:
     return music, {'track': name, 'offset_seconds': round(offset, 3),
                    'source_sha256': metadata['audio_sha256'],
                    'metadata_sha256': digest(metadata_path)}
+
+
+def hashtags_for(story: dict) -> str:
+    """Local search tags first, then up to three topic tags, six in total."""
+    topics = [tag.strip().lower().lstrip('#') for tag in story.get('hashtags', []) if tag.strip()]
+    tags = list(LOCAL_TAGS)
+    for tag in topics:
+        if tag not in tags and len(tags) < MAX_TAGS:
+            tags.append(tag)
+    bad = [tag for tag in tags if not re.fullmatch(r'[a-z0-9]+', tag)]
+    if bad:
+        raise ValueError(f'Hashtags must be single lowercase words: {bad}')
+    if len(tags) < 4:
+        raise ValueError('Add at least one topic hashtag to the pilot')
+    return ' '.join('#' + tag for tag in tags)
+
+
+def build_caption(story: dict, track: str) -> str:
+    caption = story['caption'] + '\n\n' + story['source_url']
+    for line in story['credits']:
+        caption += '\n' + line
+    caption += '\nMusica: Nautico — ' + track
+    caption += '\n' + hashtags_for(story)
+    return caption
 
 
 def make_reel(reel_id: str):
@@ -332,10 +359,7 @@ def make_reel(reel_id: str):
     if ((video['width'], video['height']) != SIZE or
             not any(stream['codec_type'] == 'audio' for stream in info['streams']) or seconds(reel) > 60):
         raise ValueError('Reel failed dimension, audio or duration gate')
-    caption = story['caption'] + '\n\n' + story['source_url']
-    for line in story['credits']:
-        caption += '\n' + line
-    caption += '\nMusica: Nautico — ' + music_pick['track']
+    caption = build_caption(story, music_pick['track'])
     (out / 'caption.txt').write_text(caption + '\n', encoding='utf-8')
     receipt = {'id': reel_id, 'version': 'v4', 'status': 'PRIVATE_REVIEW', 'voice': story['voice'],
                'dimensions': list(SIZE), 'duration_seconds': round(seconds(reel), 2),
