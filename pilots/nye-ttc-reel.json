@@ -1,0 +1,124 @@
+{
+  "id": "nye-ttc",
+  "lane": "PRIMA PAGINA",
+  "source_name": "TTC",
+  "source_url": "https://www.ttc.ca/riding-the-ttc/Updates/Celebrate-New-Years-Eve-safely-with-free-rides-on-the-TTC",
+  "as_of": "2026-12-30",
+  "voice": "it-IT-IsabellaNeural",
+  "caption": "Capodanno a Toronto: la TTC è gratis dalle 19 del 31 dicembre alle 8 dell'1 gennaio. Non serve timbrare né pagare: né PRESTO, né carta, né contanti, e i tornelli restano aperti. Metro e LRT fino alle 3 di notte, con corse in più sulle linee 1 e 2: l'ultimo treno della linea 1 parte da Union verso nord alle 2:31. Dalle 3 alle 8 gira la Blue Night. Dopo i fuochi evita Union: usa St Andrew, Osgoode, King o Queen. Fonte: TTC, link qui sotto.",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY-SA 4.0/2.0 · CC BY 2.0",
+    "Enoch Leung · Fabian Roudra Baroi · Hutima",
+    "Steve Harris · Dillan Payne · remundo"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/nye_fireworks.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Ringing_in_2024_(4)_(53443323088).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "CAPODANNO: TTC GRATIS",
+          "highlight": "GRATIS"
+        },
+        {
+          "text": "DALLE 19 ALLE 8",
+          "highlight": ""
+        }
+      ],
+      "english": "Free TTC from 7 p.m. on Dec 31 until 8 a.m. on Jan 1.",
+      "speech": "Se esci per Capodanno, la TTC è gratis dalle sette di sera del trentuno fino alle otto del mattino."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/presto.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Presto_Card_Reader.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "NON DEVI TIMBRARE",
+          "highlight": "TIMBRARE"
+        },
+        {
+          "text": "PRESTO, CARTA O CONTANTI",
+          "highlight": ""
+        }
+      ],
+      "english": "No need to tap or pay: PRESTO, debit, credit or cash.",
+      "speech": "Non serve timbrare né pagare: né PRESTO, né carta, né contanti. I tornelli restano aperti."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/platform.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Kennedy_Station_Subway_Platform,_November_2021.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "METRO FINO ALLE 3",
+          "highlight": "3"
+        },
+        {
+          "text": "LINEE 1 2 4 5 6",
+          "highlight": ""
+        }
+      ],
+      "english": "Subways and LRTs run until about 3 a.m., extra service on Lines 1 and 2.",
+      "speech": "Metro e LRT vanno avanti fino alle tre di notte, con corse in più sulle linee 1 e 2."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/subway_cars.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Transit_Subway_Cars_(3631260732).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "L'ULTIMO TRENO DA UNION",
+          "highlight": ""
+        },
+        {
+          "text": "PARTE ALLE 2:31",
+          "highlight": "2:31"
+        }
+      ],
+      "english": "Last Line 1 train leaves Union northbound at 2:31 a.m.",
+      "speech": "L'ultimo treno della linea 1 parte da Union verso nord alle due e trentuno."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/blue_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Blue_Night_TTC_Bus_3539_at_Rouge_Hill_GO_Station,_July_11_2026.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "BLUE NIGHT",
+          "highlight": "BLUE NIGHT"
+        },
+        {
+          "text": "DALLE 3 ALLE 8",
+          "highlight": ""
+        }
+      ],
+      "english": "Blue Night buses and streetcars run from about 3 a.m. to 8 a.m.",
+      "speech": "Dalle tre alle otto ci pensa la Blue Night, con bus e tram per tutta la notte."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/station_platform.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Westbound_platform,_Spadina_Station,_Toronto_Subway_(30397668242).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "DOPO I FUOCHI",
+          "highlight": ""
+        },
+        {
+          "text": "EVITA UNION",
+          "highlight": "UNION"
+        }
+      ],
+      "english": "After the fireworks, use St Andrew, Osgoode, King or Queen.",
+      "speech": "Dopo i fuochi evita Union: usa St Andrew, Osgoode, King o Queen."
+    }
+  ]
+}

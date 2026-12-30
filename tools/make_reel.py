@@ -162,10 +162,14 @@ def end_card(story: dict, path: Path):
     handle = '@thetorontino'
     face = condensed(72)
     draw.text(((SIZE[0] - draw.textlength(handle, font=face)) / 2, 1283), handle, font=face, fill=GREEN)
-    small = subtitle_font(27)
     for index, line in enumerate(story['credits'] + [f"Dati: {story['source_name']} · {story['as_of']}"]):
-        draw.text(((SIZE[0] - draw.textlength(line, font=small)) / 2,
-                   1733 + index * 38), line, font=small, fill=WHITE)
+        face = subtitle_font(27)
+        for size in range(26, 15, -1):
+            if draw.textlength(line, font=face) <= 1013:
+                break
+            face = subtitle_font(size)
+        draw.text(((SIZE[0] - draw.textlength(line, font=face)) / 2,
+                   1733 + index * 38), line, font=face, fill=WHITE)
     canvas.convert('RGB').save(path, quality=95)
 
 
@@ -344,6 +348,8 @@ def make_reel(reel_id: str):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('id', choices=('ttc', 'cittadinanza'))
+    pilots = tuple(sorted(path.name[:-len('-reel.json')]
+                           for path in (ROOT / 'pilots').glob('*-reel.json')))
+    parser.add_argument('id', choices=pilots)
     args = parser.parse_args()
     make_reel(args.id)

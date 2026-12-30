@@ -10,6 +10,7 @@ on:
         options:
           - ttc
           - cittadinanza
+          - nye-ttc
       publish:
         description: Publish to Instagram after the preview
         required: false
