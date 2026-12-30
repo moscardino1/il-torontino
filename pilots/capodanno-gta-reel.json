@@ -1,0 +1,124 @@
+{
+  "id": "capodanno-gta",
+  "lane": "PRIMA PAGINA",
+  "source_name": "TORONTO · BRAMPTON · AJAX",
+  "source_url": "https://www.toronto.ca/explore-enjoy/festivals-events/new-years-eve/",
+  "as_of": "2026-12-30",
+  "voice": "it-IT-IsabellaNeural",
+  "caption": "Capodanno in GTA: quattro eventi pubblici da sapere. TORONTO: festa gratis sul waterfront dalle 22, dieci minuti di fuochi a mezzanotte, visibili da HTO Park, Harbour Square Park, Sugar Beach e Sherbourne Common. Niente fuochi a City Hall né a Nathan Phillips Square. VAUGHAN: Canada's Wonderland, countdown per famiglie alle 20 con i PEANUTS e fuochi sopra Wonder Mountain, serve il biglietto di WinterFest. BRAMPTON: Garden Square, 12 Main St. N., concerto gratis dalle 19:30 con Josh Ross e fuochi a mezzanotte. AJAX: festa per famiglie all'Ajax Community Centre, 75 Centennial Rd., dalle 17 alle 20, nuoto gratis 17:30-19:30, countdown e balloon drop alle 20. Per muoversi: TTC gratis dalle 19 alle 8, Blue Night dopo le 3. Fonti: https://www.toronto.ca/explore-enjoy/festivals-events/new-years-eve/ · https://www.sixflags.com/canadaswonderland/events/new-years-eve-at-winterfest · https://www.brampton.ca/EN/City-Hall/News/Pages/News-Release.aspx/1761 · https://ajax.ca/event/ajax-family-new-years-eve-party-presented-by-ontario-power-generation/",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY-SA 4.0/3.0/2.0 · CC BY 4.0/2.0",
+    "Enoch Leung · Wladyslaw · K2HWY",
+    "Transportfan70 · Peter Balcerzak · Dillan Payne"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/nye_fireworks.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Ringing_in_2024_(4)_(53443323088).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "CAPODANNO IN GTA",
+          "highlight": "GTA"
+        },
+        {
+          "text": "DOVE ANDARE",
+          "highlight": ""
+        }
+      ],
+      "english": "New Year's Eve in the GTA: four public events.",
+      "speech": "Se per Capodanno resti in zona, ecco quattro eventi pubblici da tenere d'occhio."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/toronto_skyline_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Skyline_bei_Nacht.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "TORONTO: WATERFRONT",
+          "highlight": "WATERFRONT"
+        },
+        {
+          "text": "FUOCHI A MEZZANOTTE",
+          "highlight": "MEZZANOTTE"
+        }
+      ],
+      "english": "Toronto: free party from 10 p.m., 10-minute fireworks at midnight.",
+      "speech": "A Toronto si parte alle dieci di sera sul waterfront: dieci minuti di fuochi a mezzanotte, gratis. Niente fuochi a City Hall."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/wonderland.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Wonder_Mountain_from_Medieval_Faire.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "VAUGHAN: WONDERLAND",
+          "highlight": "WONDERLAND"
+        },
+        {
+          "text": "COUNTDOWN ALLE 20",
+          "highlight": "20"
+        }
+      ],
+      "english": "Vaughan: Wonderland counts down at 8 p.m., fireworks over Wonder Mountain.",
+      "speech": "A Vaughan, Canada's Wonderland fa il countdown alle otto di sera con i fuochi sopra Wonder Mountain: serve il biglietto di WinterFest."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/brampton.png",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:BramptonGardenSquare.png",
+      "start": 0,
+      "headline": [
+        {
+          "text": "BRAMPTON: GARDEN SQUARE",
+          "highlight": "GARDEN SQUARE"
+        },
+        {
+          "text": "JOSH ROSS, GRATIS",
+          "highlight": "GRATIS"
+        }
+      ],
+      "english": "Brampton: free concert from 7:30 p.m., Josh Ross headlining, fireworks at midnight.",
+      "speech": "A Brampton, Garden Square: concerto gratis dalle sette e mezza, con Josh Ross, e fuochi a mezzanotte."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/ajax.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Ajax_Waterfront_(185103165).jpeg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "AJAX: PER FAMIGLIE",
+          "highlight": "FAMIGLIE"
+        },
+        {
+          "text": "BALLOON DROP ALLE 20",
+          "highlight": "20"
+        }
+      ],
+      "english": "Ajax: free family party 5 to 8 p.m., swim, countdown and balloon drop.",
+      "speech": "Ad Ajax, festa per famiglie dalle cinque alle otto: nuoto gratis, countdown e balloon drop alle otto."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/blue_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Blue_Night_TTC_Bus_3539_at_Rouge_Hill_GO_Station,_July_11_2026.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "PER TORNARE",
+          "highlight": ""
+        },
+        {
+          "text": "TTC GRATIS DALLE 19",
+          "highlight": "GRATIS"
+        }
+      ],
+      "english": "Getting home: TTC is free from 7 p.m. until 8 a.m.",
+      "speech": "Per tornare, la TTC è gratis dalle sette di sera fino alle otto del mattino."
+    }
+  ]
+}

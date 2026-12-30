@@ -152,7 +152,7 @@ def end_card(story: dict, path: Path):
     draw = ImageDraw.Draw(canvas)
     paste_logo(canvas, width=630, top=218)
     source = 'FONTE: ' + story['source_name'].upper()
-    for size in range(123, 72, -2):
+    for size in range(123, 44, -2):
         face = condensed(size)
         if draw.textlength(source, font=face) < 1013:
             break
