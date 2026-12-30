@@ -33,3 +33,9 @@ I dati del pilot TTC sono legati alla [pagina ufficiale TTC](https://www.ttc.ca/
 Every reel caption ends with one compact line of hashtags, never a wall: `toronto`, `gta` and `torontolife` first, then up to three topic tags for the story (for example `ttc`, `capodanno`, `cittadinanza`). Six tags maximum.
 
 The tags live in the pilot dossier under `hashtags`, and `tools.make_reel` builds the line itself: it prepends the three local tags, refuses anything that is not a single lowercase word, caps the line at six and refuses a pilot that supplies no topic tag. The caption body also names the city, the neighbourhood or the operator plainly, so the text itself carries the search terms.
+
+## Recap slide
+
+Every multi-item roundup reel carries a recap table slide before the endcard: one row per item with the name, where it is, and when plus the price, so a viewer can screenshot and save it. It stays on screen about five seconds, has no narration, and lets the music carry it.
+
+The pilot sets `roundup: true` and includes a scene of type `recap` with `rows` (`name`, `where`, `when_price`), an optional `footer` for a cross-cutting tip, and an optional `duration` (default 4.5 seconds). `tools.make_reel` renders the slide in the page's own type: logo, a `RIEPILOGO` strip, rows separated by hairlines, the handle at the bottom. It refuses a roundup pilot that has no recap scene, and a slide outside two to five rows.

@@ -173,6 +173,43 @@ def end_card(story: dict, path: Path):
     canvas.convert('RGB').save(path, quality=95)
 
 
+def recap_card(story: dict, scene: dict, path: Path):
+    """The save-me slide: one row per item, name, where, when and price."""
+    rows = scene['rows']
+    if not 2 <= len(rows) <= 5:
+        raise ValueError('A recap slide takes two to five rows')
+    canvas = Image.new('RGBA', SIZE, BLACK + (255,))
+    draw = ImageDraw.Draw(canvas)
+    paste_logo(canvas, width=250, top=84)
+    title = scene.get('title', 'RIEPILOGO').upper()
+    face = condensed(76)
+    width = round(draw.textlength(title, font=face)) + 44
+    draw.rectangle((60, 452, 60 + width, 452 + 94), fill=BLUE)
+    draw.text((82, 444), title, font=face, fill=WHITE)
+    y = 640
+    for row in rows:
+        draw.text((60, y), row['name'].upper(), font=condensed(52), fill=WHITE)
+        for offset, key, colour in ((70, 'where', WHITE), (112, 'when_price', GREEN)):
+            text = row[key]
+            size = 31
+            while size > 18 and draw.textlength(text, font=subtitle_font(size)) > 960:
+                size -= 1
+            draw.text((60, y + offset), text, font=subtitle_font(size), fill=colour)
+        draw.rectangle((60, y + 172, 1020, y + 176), fill=(62, 64, 70))
+        y += 222
+    footer = scene.get('footer')
+    if footer:
+        size = 32
+        while size > 20 and draw.textlength(footer, font=subtitle_font(size)) > 940:
+            size -= 1
+        face = subtitle_font(size)
+        draw.text(((SIZE[0] - draw.textlength(footer, font=face)) / 2, 1618), footer, font=face, fill=WHITE)
+    handle = '@thetorontino'
+    face = condensed(64)
+    draw.text(((SIZE[0] - draw.textlength(handle, font=face)) / 2, 1748), handle, font=face, fill=GREEN)
+    canvas.convert('RGB').save(path, quality=95)
+
+
 async def edge_speech(text: str, voice: str, path: Path):
     import edge_tts
     await edge_tts.Communicate(text, voice).save(str(path))
@@ -287,6 +324,8 @@ def make_reel(reel_id: str):
     story = json.loads(spec.read_text(encoding='utf-8'))
     if story['id'] != reel_id:
         raise ValueError(f'Pilot id does not match its file name: {story["id"]}')
+    if story.get('roundup') and not any(scene['type'] == 'recap' for scene in story['scenes']):
+        raise ValueError('A roundup reel needs a recap table slide')
     if story['voice'] != 'it-IT-IsabellaNeural':
         raise ValueError('The reviewed Italian female voice is pinned to Isabella')
     out = ROOT / f'output/{reel_id}/v4'
@@ -294,6 +333,20 @@ def make_reel(reel_id: str):
     audio_paths, video_paths, media_sources = [], [], []
     seen_headlines = set()
     for index, scene in enumerate(story['scenes'], start=1):
+        if scene['type'] == 'recap':
+            card = out / f'recap_{index:02}.jpg'
+            recap_card(story, scene, card)
+            duration = float(scene.get('duration', 4.5))
+            video = out / f'scene_{index:02}.mp4'
+            run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS),
+                 '-i', str(card), '-t', f'{duration:.3f}', '-an', '-c:v', 'libx264',
+                 '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(video)])
+            silence = out / f'silence_{index:02}.m4a'
+            run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono',
+                 '-t', f'{duration:.3f}', '-c:a', 'aac', '-b:a', '96k', str(silence)])
+            video_paths.append(video)
+            audio_paths.append(silence)
+            continue
         signature = ' '.join(item['text'] for item in scene['headline']).strip().upper()
         if signature in seen_headlines:
             raise ValueError(f'Scene {index} repeats an earlier headline: {signature}')

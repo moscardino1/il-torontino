@@ -119,11 +119,40 @@
       ],
       "english": "Getting home: TTC is free from 7 p.m. until 8 a.m.",
       "speech": "Per tornare, la TTC è gratis dalle sette di sera fino alle otto del mattino."
+    },
+    {
+      "type": "recap",
+      "title": "RIEPILOGO",
+      "duration": 5.0,
+      "footer": "TTC gratis dalle 19:00 alle 8:00",
+      "rows": [
+        {
+          "name": "Toronto",
+          "where": "Waterfront, Queens Quay W.",
+          "when_price": "22:00 · gratis"
+        },
+        {
+          "name": "Vaughan",
+          "where": "Canada's Wonderland",
+          "when_price": "20:00 · biglietto WinterFest"
+        },
+        {
+          "name": "Brampton",
+          "where": "Garden Square, 12 Main St. N.",
+          "when_price": "19:30 · gratis"
+        },
+        {
+          "name": "Ajax",
+          "where": "Community Centre, 75 Centennial Rd.",
+          "when_price": "17:00-20:00 · gratis"
+        }
+      ]
     }
   ],
   "hashtags": [
     "capodanno",
     "nye",
     "torontoevents"
-  ]
+  ],
+  "roundup": true
 }
