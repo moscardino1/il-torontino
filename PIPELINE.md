@@ -28,6 +28,10 @@ Questi comandi copiano senza ricodifica i video v2 forniti dall'utente in `outpu
 
 I dati del pilot TTC sono legati alla [pagina ufficiale TTC](https://www.ttc.ca/riding-the-ttc/Updates/TTC-monthly-fare-capping). Prima di ogni pubblicazione verificare di nuovo fonte, data, testo italiano, traduzione inglese, clip, licenza e crediti. Le verifiche automatiche del renderer controllano il file, non i fatti della notizia.
 
+## Voice
+
+`it-IT-IsabellaNeural` is the fixed voice for Il Torontino. Settled on December 30, 2026: every reel published so far uses her and he keeps approving them. Do not propose alternatives, auditions or re-recording unless he raises it himself. `tools.make_reel` refuses any pilot whose voice field is anything else.
+
 ## Caption rules
 
 Every reel caption ends with one compact line of hashtags, never a wall: `toronto`, `gta` and `torontolife` first, then up to three topic tags for the story (for example `ttc`, `capodanno`, `cittadinanza`). Six tags maximum.
