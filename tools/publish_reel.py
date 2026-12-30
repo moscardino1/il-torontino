@@ -39,7 +39,9 @@ def public_url() -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('pilot', choices=('ttc', 'cittadinanza'))
+    pilots = tuple(sorted(path.name[:-len('-reel.json')]
+                           for path in (ROOT / 'pilots').glob('*-reel.json')))
+    parser.add_argument('pilot', choices=pilots)
     parser.add_argument('--dry-run', action='store_true',
                         help='check credentials and history without publishing')
     args = parser.parse_args()
@@ -61,6 +63,13 @@ def main() -> int:
     if previous:
         print(json.dumps({'status': 'ALREADY_PUBLISHED', **previous}, indent=2))
         return 0
+
+    source_url = manifest.get('source_url')
+    history = json.loads((ROOT / 'data/post_history.json').read_text(encoding='utf-8'))
+    reused = [entry for entry in history if source_url and entry.get('source_url') == source_url]
+    if reused:
+        raise SystemExit('This story was already published: '
+                         + reused[0].get('permalink', reused[0].get('media_id', '')))
 
     account = instagram_graph.check_credentials()
     print(json.dumps({'account': account, 'publishing_limit': instagram_graph.publishing_limit()},
