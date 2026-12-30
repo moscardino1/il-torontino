@@ -11,6 +11,7 @@ on:
           - ttc
           - cittadinanza
           - nye-ttc
+          - capodanno-gta
       publish:
         description: Publish to Instagram after the preview
         required: false
