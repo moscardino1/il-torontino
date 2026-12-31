@@ -13,6 +13,7 @@ on:
           - nye-ttc
           - capodanno-gta
           - capodanno-chiusure
+          - capodanno-fuochi
       publish:
         description: Publish to Instagram after the preview
         required: false

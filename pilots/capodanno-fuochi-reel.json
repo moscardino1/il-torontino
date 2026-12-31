@@ -1,0 +1,110 @@
+{
+  "id": "capodanno-fuochi",
+  "lane": "PRIMA PAGINA",
+  "source_name": "POLIZIA DI TORONTO / CITTÀ DI TORONTO",
+  "source_url": "https://www.tps.ca/media-centre/news-releases/67716/",
+  "as_of": "2026-12-31",
+  "voice": "it-IT-IsabellaNeural",
+  "hashtags": [
+    "capodanno",
+    "fuochi",
+    "waterfront"
+  ],
+  "caption": "Stasera Toronto saluta il 2026 con i fuochi d'artificio sul lungolago. La festa gratuita parte alle 22 in quattro parchi sull'acqua: HTO Park, Harbour Square Park, Sugar Beach e Sherbourne Common, con musica e animazione. Lo spettacolo pirotecnico dura dieci minuti, a mezzanotte, accompagnato da uno show di luci sincronizzato sulla CN Tower. Quest'anno non ci sono fuochi a Nathan Phillips Square né davanti al City Hall: si vedono dall'inner harbour. Per arrivare, la polizia di Toronto annuncia chiusure stradali dalle 22 di stasera alle 2 di notte: Queens Quay West in direzione est tra Bathurst e Lower Sherbourne, York Street e Bay Street tra Lake Shore Boulevard West e Front Street, con deviazioni possibili anche intorno a Union Station. La TTC è gratuita su bus, tram, metrò e LRT dalle 19 di stasera fino alle 8 di domani, con metrò prolungato fino alle 3 circa sulle linee 1, 2, 4, 5 e 6. Ricorda: a Capodanno i fuochi privati non sono permessi senza autorizzazione dei Toronto Fire Services e sono vietati in parchi, spiagge, balconi e strade. Fonti: https://www.tps.ca/media-centre/news-releases/67716/ · https://www.toronto.ca/news/city-of-toronto-highlights-holiday-activities-and-service-updates/ · https://www.ttc.ca/riding-the-ttc/Updates/Celebrate-New-Years-Eve-safely-with-free-rides-on-the-TTC",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY-SA 2.0 · CC BY-SA 3.0 · CC BY-SA 4.0",
+    "Enoch Leung · Wladyslaw · Hutima"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/nye_fireworks.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Ringing_in_2024_(4)_(53443323088).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "STASERA:",
+          "highlight": ""
+        },
+        {
+          "text": "MEZZANOTTE SUL LAGO",
+          "highlight": "LAGO"
+        }
+      ],
+      "english": "Toronto welcomes 2027 with fireworks over the inner harbour at midnight.",
+      "speech": "Stasera Toronto dà il benvenuto al 2027 con i fuochi sul lago."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/toronto_skyline_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Skyline_bei_Nacht.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "DOVE VEDERLI",
+          "highlight": ""
+        },
+        {
+          "text": "4 PARCHI SUL LAGO",
+          "highlight": "4 PARCHI"
+        }
+      ],
+      "english": "Free party from 10 p.m. at HTO Park, Harbour Square, Sugar Beach and Sherbourne Common.",
+      "speech": "La festa è gratuita e comincia alle dieci in quattro parchi sul lungolago: HTO Park, Harbour Square, Sugar Beach e Sherbourne Common."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/skyline_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Skyline_bei_Nacht.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "MEZZANOTTE:",
+          "highlight": ""
+        },
+        {
+          "text": "10 MINUTI DI SHOW",
+          "highlight": "10 MINUTI"
+        }
+      ],
+      "english": "A 10-minute show at midnight, with a synchronized CN Tower light display.",
+      "speech": "Lo spettacolo dura dieci minuti a mezzanotte, con le luci della CN Tower sincronizzate."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/glass.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Glass_facades_in_downtown_Toronto_(in_sepia).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "IN AUTO:",
+          "highlight": ""
+        },
+        {
+          "text": "STRADE CHIUSE",
+          "highlight": "CHIUSE"
+        }
+      ],
+      "english": "Roads close from 10 p.m. to 2 a.m.: Queens Quay West eastbound, York and Bay near Lake Shore.",
+      "speech": "In auto, attenzione: dalle dieci di stasera alle due di notte chiudono Queens Quay West in direzione est, York Street e Bay Street vicino a Lake Shore."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/blue_night.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Blue_Night_TTC_Bus_3539_at_Rouge_Hill_GO_Station,_July_11_2026.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "TTC GRATIS",
+          "highlight": "GRATIS"
+        },
+        {
+          "text": "DALLE 19 ALLE 8",
+          "highlight": "19"
+        }
+      ],
+      "english": "TTC is free from 7 p.m. until 8 a.m., with subway service extended to about 3 a.m.",
+      "speech": "La TTC è gratuita dalle sette di stasera fino alle otto di domani, con metrò prolungato fino alle tre."
+    }
+  ]
+}
