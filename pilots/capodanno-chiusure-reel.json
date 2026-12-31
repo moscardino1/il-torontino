@@ -1,0 +1,110 @@
+{
+  "id": "capodanno-chiusure",
+  "lane": "PRIMA PAGINA",
+  "source_name": "CITTÀ DI TORONTO",
+  "source_url": "https://www.toronto.ca/city-government/by-laws-municipal-code/bylaw-enforcement/holiday-shopping/",
+  "as_of": "2026-12-31",
+  "voice": "it-IT-IsabellaNeural",
+  "hashtags": [
+    "capodanno",
+    "newyearsday"
+  ],
+  "caption": "Domani, 1 gennaio, a Toronto chiude quasi tutto per legge. Il regolamento comunale Holiday Shopping impone la chiusura della maggior parte dei negozi al dettaglio a Capodanno. Restano aperti, tra gli altri, farmacie sotto i 7.500 piedi quadrati, benzinai, ristoranti, piccoli negozi di alimentari sotto i 2.400 piedi quadrati, e le aree turistiche storiche: Eaton Centre, Bloor-Yorkville, Distillery District, Downtown Yonge e il 207 Queen's Quay W. Attenzione ai fuochi: Capodanno non è un giorno designato per i fuochi a Toronto, serve un permesso dei Toronto Fire Services e sono vietati in parchi, spiagge, balconi e strade. Per muoversi, la TTC fa orario domenicale con servizio dalle 8 circa. Fonti: https://www.toronto.ca/city-government/by-laws-municipal-code/bylaw-enforcement/holiday-shopping/ · https://www.toronto.ca/news/city-of-toronto-highlights-holiday-activities-and-service-updates/ · https://www.ttc.ca/news/2026/December/TTC-announces-holiday-service-schedule",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY 2.0 · CC BY 4.0 · CC BY-SA 3.0",
+    "Canmenwalker · Ibtihal6432457 · Chazair",
+    "David Jones · Steve Harris"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/mall_exterior.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:CF_Toronto_Eaton_Center.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "CAPODANNO 2027",
+          "highlight": "2027"
+        },
+        {
+          "text": "COSA CHIUDE IL 1",
+          "highlight": "1"
+        }
+      ],
+      "english": "New Year's Day in Toronto: what closes.",
+      "speech": "Domani è il primo gennaio: ecco cosa chiude a Toronto."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/mall_inside.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:CF_Tornoto_Eaton_Centre_202205.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "NEGOZI: CHIUSI",
+          "highlight": "CHIUSI"
+        },
+        {
+          "text": "PER LEGGE",
+          "highlight": ""
+        }
+      ],
+      "english": "Most retail must close on New Year's Day, by city bylaw.",
+      "speech": "La maggior parte dei negozi domani è chiusa: non è una scelta, lo dice il regolamento comunale."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/store_front.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Dior_store_nearby_at_Yorkdale_Mall.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "ECCEZIONI:",
+          "highlight": ""
+        },
+        {
+          "text": "NON TUTTI CHIUDONO",
+          "highlight": "NON TUTTI"
+        }
+      ],
+      "english": "Not everything closes: pharmacies, gas stations, restaurants, small food shops stay open.",
+      "speech": "Restano aperti farmacie, benzinai, ristoranti e i piccoli negozi di alimentari."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/fireworks_cityhall.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Fireworks_at_City_Hall.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "FUOCHI IN CASA",
+          "highlight": ""
+        },
+        {
+          "text": "SERVE IL PERMESSO",
+          "highlight": "PERMESSO"
+        }
+      ],
+      "english": "New Year's Eve is not a fireworks day: setting them off needs a city permit.",
+      "speech": "E attenzione ai fuochi: a Capodanno non si possono lanciare in casa senza un permesso dei Toronto Fire Services."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/subway_cars.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Transit_Subway_Cars_(3631260732).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "TTC: ORARIO DOMENICA",
+          "highlight": "DOMENICA"
+        },
+        {
+          "text": "SI PARTE ALLE 8",
+          "highlight": "8"
+        }
+      ],
+      "english": "The TTC runs a Sunday schedule on Jan 1, service from about 8 a.m.",
+      "speech": "Per muoversi, domani la TTC fa orario domenicale: si parte verso le otto."
+    }
+  ]
+}

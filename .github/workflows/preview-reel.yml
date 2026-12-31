@@ -12,6 +12,7 @@ on:
           - cittadinanza
           - nye-ttc
           - capodanno-gta
+          - capodanno-chiusure
       publish:
         description: Publish to Instagram after the preview
         required: false
