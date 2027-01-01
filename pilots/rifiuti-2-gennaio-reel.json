@@ -1,0 +1,92 @@
+{
+  "id": "rifiuti-2-gennaio",
+  "lane": "PRIMA PAGINA",
+  "source_name": "CITTÀ DI TORONTO",
+  "source_url": "https://www.toronto.ca/holiday-impacts/",
+  "as_of": "2027-01-01",
+  "voice": "it-IT-IsabellaNeural",
+  "hashtags": [
+    "rifiuti",
+    "raccolta",
+    "alberi"
+  ],
+  "caption": "Attenzione ai bidoni: oggi, venerdì 1 gennaio, a Toronto non passa la raccolta. Chi ha la raccolta del venerdì (garbage, Green Bin, organico e anche i palazzi con raccolta front-end) la fa domani, sabato 2 gennaio. I Transfer Station e i Drop-Off Depot sono chiusi oggi. Per gli alberi di Natale: il ritiro al marciapiede si fa nei giorni indicati di gennaio sul calendario di zona, senza sacco, senza supporto e con tutte le decorazioni, le luci e i fili d'argento tolti; l'albero va accanto al Garbage Bin, libero da neve e ghiaccio. Se vivi in condominio parla con l'amministratore. Se salti il giorno del ritiro, l'albero va conferito con il yard waste in primavera o portato a un Drop-Off Depot. Per confermare la tua data: toronto.ca o 311. Fonti: https://www.toronto.ca/holiday-impacts/ · https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/yard-waste/",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY 3.0 · CC BY-SA 2.0 · CC BY-SA 3.0 · CC0",
+    "NotYouHaha · Michalis Famelis · Oxford Properties · Arthur Gron"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/waste_curb.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_waste_2010.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "RACCOLTA RIFIUTI",
+          "highlight": ""
+        },
+        {
+          "text": "SABATO 2",
+          "highlight": "SABATO 2"
+        }
+      ],
+      "english": "Friday's garbage pickup moves to Saturday, Jan 2.",
+      "speech": "Attenzione ai bidoni: la raccolta del venerdì slitta a sabato due gennaio."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/waste_greenbin.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Green_Bin.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "NIENTE VENERDÌ",
+          "highlight": "NIENTE"
+        },
+        {
+          "text": "SI PASSA SABATO",
+          "highlight": "SABATO"
+        }
+      ],
+      "english": "No collection on New Year's Day, houses and apartment buildings alike.",
+      "speech": "Oggi non passa nessuno: vale per le case e anche per i palazzi con raccolta front-end."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/rent_house.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:11_and_13_Albany_Ave_Annex_Toronto.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "DEPOSITI CHIUSI",
+          "highlight": "CHIUSI"
+        },
+        {
+          "text": "OGGI 1 GENNAIO",
+          "highlight": ""
+        }
+      ],
+      "english": "Transfer stations and Drop-Off Depots are closed today.",
+      "speech": "Anche i centri di conferimento e i Drop-Off Depot sono chiusi oggi."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/rent_tower.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:1101_Bay,_Toronto.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "ALBERI DI NATALE",
+          "highlight": ""
+        },
+        {
+          "text": "RITIRO A GENNAIO",
+          "highlight": "GENNAIO"
+        }
+      ],
+      "english": "Trees go out on designated January days: no bag, no stand, decorations off.",
+      "speech": "Gli alberi di Natale si ritirano nei giorni indicati di gennaio: niente sacco, niente supporto, decorazioni via."
+    }
+  ]
+}

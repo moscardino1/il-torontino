@@ -15,6 +15,7 @@ on:
           - capodanno-chiusure
           - capodanno-fuochi
           - affitti-2027
+          - rifiuti-2-gennaio
       publish:
         description: Publish to Instagram after the preview
         required: false
