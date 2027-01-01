@@ -14,6 +14,7 @@ on:
           - capodanno-gta
           - capodanno-chiusure
           - capodanno-fuochi
+          - affitti-2027
       publish:
         description: Publish to Instagram after the preview
         required: false

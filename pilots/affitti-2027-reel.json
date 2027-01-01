@@ -1,0 +1,110 @@
+{
+  "id": "affitti-2027",
+  "lane": "PRIMA PAGINA",
+  "source_name": "PROVINCIA DELL'ONTARIO",
+  "source_url": "https://www.ontario.ca/page/residential-rent-increases",
+  "as_of": "2027-01-01",
+  "voice": "it-IT-IsabellaNeural",
+  "hashtags": [
+    "affitti",
+    "toronto",
+    "inquilini"
+  ],
+  "caption": "Da oggi, 1 gennaio, in Ontario l'affitto può salire al massimo dell'1,9 per cento: è la soglia provinciale per il 2027. Il limite vale per la maggior parte degli appartamenti, delle case in affitto e dei condomini. Le regole da sapere: l'aumento si può chiedere una volta ogni dodici mesi, serve un preavviso scritto di almeno 90 giorni sul modulo corretto del Landlord and Tenant Board, e su un affitto di 2.000 dollari al mese l'aumento massimo è di 38 dollari. Restano fuori dal tetto i palazzi abitati per la prima volta dopo il 15 novembre 2018, le case libere con un nuovo inquilino, l'edilizia sociale e le strutture di cura. Per superare la soglia il proprietario deve ottenere l'approvazione del Landlord and Tenant Board. Se il preavviso non è corretto si può contestare al Board entro 12 mesi. A Toronto, città di inquilini, è la cifra da tenere d'occhio per tutto l'anno. Fonte: https://www.ontario.ca/page/residential-rent-increases",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY-SA 3.0 · CC BY-SA 4.0 · CC0 · Pubblico dominio",
+    "Oxford Properties · Chris Woodrich · Arthur Gron · Geo Swan · Maksim Sokolov"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/rent_condo.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:252_Church_Condos,_Toronto,_Ontario,_2025-08-25.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "AFFITTI 2027:",
+          "highlight": ""
+        },
+        {
+          "text": "MAX +1,9%",
+          "highlight": "1,9%"
+        }
+      ],
+      "english": "Ontario landlords can raise rent by up to 1.9% this year.",
+      "speech": "Da oggi in Ontario l'affitto può salire al massimo dell'uno virgola nove per cento."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/rent_tower.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:1101_Bay,_Toronto.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "UNA VOLTA L'ANNO",
+          "highlight": "UNA VOLTA"
+        },
+        {
+          "text": "MAI OLTRE",
+          "highlight": ""
+        }
+      ],
+      "english": "One increase every 12 months, never above the guideline.",
+      "speech": "L'aumento si può chiedere una volta ogni dodici mesi, e mai oltre la soglia."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/rent_house.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:11_and_13_Albany_Ave_Annex_Toronto.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "90 GIORNI",
+          "highlight": "90"
+        },
+        {
+          "text": "DI PREAVVISO",
+          "highlight": ""
+        }
+      ],
+      "english": "Written notice on the proper form, at least 90 days ahead.",
+      "speech": "Serve un preavviso scritto di almeno novanta giorni, sul modulo corretto."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/construction.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Construction_at_King_and_Parliament_streets,_viewed_from_Berkeley_Street,_Toronto_-c.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "PALAZZI NUOVI",
+          "highlight": ""
+        },
+        {
+          "text": "ESCLUSI",
+          "highlight": "ESCLUSI"
+        }
+      ],
+      "english": "Buildings first occupied after Nov 15, 2018 are outside the cap.",
+      "speech": "I palazzi abitati per la prima volta dopo il quindici novembre duemiladiciotto restano fuori dal tetto."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/glass.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Glass_facades_in_downtown_Toronto_(in_sepia).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "DI PIÙ?",
+          "highlight": ""
+        },
+        {
+          "text": "SERVE IL LTB",
+          "highlight": "LTB"
+        }
+      ],
+      "english": "More than the guideline needs Landlord and Tenant Board approval.",
+      "speech": "Per salire oltre la soglia serve l'approvazione del Landlord and Tenant Board."
+    }
+  ]
+}
