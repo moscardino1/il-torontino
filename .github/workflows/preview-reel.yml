@@ -16,6 +16,7 @@ on:
           - capodanno-fuochi
           - affitti-2027
           - rifiuti-2-gennaio
+          - ttc-gennaio-2027
       publish:
         description: Publish to Instagram after the preview
         required: false

@@ -1,0 +1,121 @@
+{
+  "id": "ttc-gennaio-2027",
+  "lane": "PRIMA PAGINA",
+  "source_name": "TTC",
+  "source_url": "https://www.ttc.ca/news/2026/December/TTC-improves-bus-service-and-restores-express-routes",
+  "as_of": "2027-01-02",
+  "voice": "it-IT-IsabellaNeural",
+  "hashtags": [
+    "ttc",
+    "mezzi",
+    "express"
+  ],
+  "roundup": true,
+  "caption": "Da domenica 3 gennaio la TTC ripristina il servizio regolare e rimette in strada gli autobus express, con il rientro al lavoro e a scuola. Le modifiche feriali partono lunedì 4 gennaio. Tornano le corse express su 938 Highland Creek (Kennedy Station - University of Toronto Scarborough), 906 Airport-Humber College, 941 Keele, 943 Kennedy, 944 Kipling South, 985 Sheppard East, 989 Weston e 995 York Mills. Novità di percorso: il 78 St Andrews ora arriva a Bayview Station passando per Fifeshire Rd. e Bayview Ave., tutti i giorni, con accesso diretto al Bayview Village Shopping Centre e collegamento alla Line 4 Sheppard. In più, la TTC aumenta la frequenza su oltre 30 linee della rete. Orari e deviazioni su ttc.ca o sull'app Transit. Fonte: https://www.ttc.ca/news/2026/December/TTC-improves-bus-service-and-restores-express-routes",
+  "credits": [
+    "Foto: Wikimedia Commons · CC BY 2.0 · CC BY-SA 4.0 · CC BY-SA 2.0",
+    "Steve Harris · Dillan Payne · Hutima · remundo · Fabian Roudra Baroi"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "visual": "assets/photos/subway_cars.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Toronto_Transit_Subway_Cars_(3631260732).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "TTC: DA DOMENICA",
+          "highlight": "DOMENICA"
+        },
+        {
+          "text": "TORNA IL SERVIZIO",
+          "highlight": "TORNA"
+        }
+      ],
+      "english": "From Sunday, Jan 3, the TTC restores regular service across the city.",
+      "speech": "Da domenica tre gennaio la TTC ripristina il servizio regolare in tutta la città."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/station_platform.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Westbound_platform,_Spadina_Station,_Toronto_Subway_(30397668242).jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "EXPRESS: TORNANO",
+          "highlight": "TORNANO"
+        },
+        {
+          "text": "8 LINEE",
+          "highlight": "8 LINEE"
+        }
+      ],
+      "english": "Express buses return on eight routes as people head back to work and school.",
+      "speech": "Tornano gli autobus express su otto linee, con il rientro al lavoro e a scuola."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/platform.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Kennedy_Station_Subway_Platform,_November_2021.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "PIÙ CORSE",
+          "highlight": ""
+        },
+        {
+          "text": "SU 30+ LINEE",
+          "highlight": "30+"
+        }
+      ],
+      "english": "More than 30 routes get more frequent service.",
+      "speech": "Su oltre trenta linee della rete aumenta la frequenza delle corse."
+    },
+    {
+      "type": "scene",
+      "visual": "assets/photos/presto.jpg",
+      "visual_source": "https://commons.wikimedia.org/wiki/File:Presto_Card_Reader.jpg",
+      "start": 0,
+      "headline": [
+        {
+          "text": "NUOVO GIRO",
+          "highlight": ""
+        },
+        {
+          "text": "78 ST ANDREWS",
+          "highlight": "78 ST ANDREWS"
+        }
+      ],
+      "english": "The 78 St Andrews now runs to Bayview Station via Fifeshire and Bayview, all week.",
+      "speech": "Il 78 St Andrews arriva ora a Bayview Station passando per Fifeshire e Bayview, tutti i giorni."
+    },
+    {
+      "type": "recap",
+      "title": "RIEPILOGO",
+      "duration": 6,
+      "footer": "Da dom 3 gen · feriali da lun 4",
+      "rows": [
+        {
+          "name": "938 Highland Creek",
+          "where": "Kennedy Station ↔ UTSC",
+          "when_price": "feriali, punta e metà giornata"
+        },
+        {
+          "name": "941 Keele · 943 Kennedy",
+          "where": "Linee Keele e Kennedy",
+          "when_price": "feriali, mattina e punta"
+        },
+        {
+          "name": "944 Kipling S. · 985 Sheppard E.",
+          "where": "Kipling South, Sheppard East",
+          "when_price": "feriali, punta e metà giornata"
+        },
+        {
+          "name": "995 York Mills · 989 Weston",
+          "where": "York Mills, Weston",
+          "when_price": "sere feriali e weekend"
+        }
+      ]
+    }
+  ]
+}
